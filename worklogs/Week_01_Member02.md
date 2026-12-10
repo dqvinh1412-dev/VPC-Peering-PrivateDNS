@@ -1,9 +1,9 @@
 # Worklog Week 01 · Thành viên 2
 
-- Họ tên và MSSV — Chờ xác nhận
+- Họ tên và MSSV — 24110387
 - Phạm vi phụ trách — Hạ tầng phía West
 - Hạn nộp báo cáo — 11/12/2026
-- Số giờ — Chờ xác nhận
+- Số giờ — 6 giờ
 
 Mục **VERIFIED** sẽ được cập nhật sau khi thành viên 2 cung cấp phần công việc đã hoàn thành và kết quả kiểm tra.
 
