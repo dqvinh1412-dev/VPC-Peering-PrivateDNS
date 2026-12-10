@@ -13,8 +13,13 @@
 - Triển khai `vpc-east`, bật DNS Resolution và DNS Hostnames, tạo `subnet-east` và `rt-east`, sau đó liên kết Subnet với Route Table.
 - Kiểm tra tuyến `local`, Tags và Resource Map. Thu thập ảnh minh chứng trên AWS Console.
 - Hoàn thiện sơ đồ Architecture V1 với sự hỗ trợ của AI.
+- Khởi tạo cấu trúc repository cục bộ, thiết lập repository GitHub, tạo commit đầu tiên và push thành công lên `origin/main`.
+- Cấu hình `.gitignore` và kiểm tra bảo mật các tệp dự kiến đưa lên GitHub.
+- Kiểm tra và phân loại 31 ảnh chụp màn hình, chọn 6 ảnh minh chứng chính và 15 ảnh bổ sung.
+- Tạo danh mục `Evidence_Index.md` và gói `Week_01_Primary_Evidence.zip`.
+- Hoàn thiện bản báo cáo cá nhân `Week_01_Report_V2.docx` gồm 12 trang, có sơ đồ Architecture V1 và ảnh minh chứng.
 
-Thông số AWS đã kiểm tra nằm trong [thiết kế mạng](../docs/Network_Design.md). Ảnh minh chứng sẽ được bổ sung khi hoàn thiện báo cáo.
+Thông số AWS đã kiểm tra nằm trong [thiết kế mạng](../docs/Network_Design.md). Ảnh minh chứng đã được phân loại và lưu cục bộ. Sáu ảnh chính đã được chèn vào báo cáo V2.
 
 ## Các hạng mục sau Week 01
 
