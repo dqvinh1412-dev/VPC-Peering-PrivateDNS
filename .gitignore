@@ -1,0 +1,47 @@
+# Minh chứng địa phương
+/evidence/
+
+# AWS credentials và biến môi trường
+.aws/
+credentials
+credentials.*
+aws-credentials*
+aws_credentials*
+*access[_-]key*
+*secret[_-]key*
+*session[_-]token*
+.env
+.env.*
+*.env
+*.env.*
+!.env.example
+
+# Private keys
+*.pem
+*.key
+*.ppk
+*.p12
+*.pfx
+id_rsa*
+id_dsa*
+id_ecdsa*
+id_ed25519*
+
+# Terraform local data, state và biến có thể chứa secrets
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.tfvars.json
+crash.log
+crash.*.log
+
+# Tệp tạm và metadata của hệ điều hành
+*.tmp
+*.temp
+*.bak
+*.swp
+*~
+~$*
+.DS_Store
+Thumbs.db

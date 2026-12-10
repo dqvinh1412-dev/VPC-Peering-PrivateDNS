@@ -1,0 +1,148 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" version="26.0.0" compressed="false">
+  <diagram id="arch-v1" name="Architecture V1">
+    <mxGraphModel dx="1420" dy="1000" grid="1" gridSize="10" page="1" pageWidth="1500" pageHeight="1000" pageScale="1" connect="1" arrows="1" guides="1">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="&lt;b&gt;INTER-REGION VPC PEERING &amp;amp; PRIVATE DNS&lt;/b&gt;" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontColor=#232F3E;fontSize=14;fontSize=25;" vertex="1" parent="1">
+          <mxGeometry x="30" y="10" width="1440" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" value="Architecture V1 · Week 01 · Target design and verified deployment status" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontColor=#232F3E;fontSize=14;fontSize=16;fontColor=#526477;" vertex="1" parent="1">
+          <mxGeometry x="30" y="50" width="1440" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="cloud" value="AWS Cloud" style="rounded=0;html=1;whiteSpace=wrap;verticalAlign=top;align=left;spacingTop=8;spacingLeft=12;fontSize=15;fontStyle=1;fontColor=#232F3E;strokeColor=#232F3E;strokeWidth=2;fillColor=#FFFFFF;dashed=0;container=0;" vertex="1" parent="1">
+          <mxGeometry x="30" y="90" width="1440" height="790" as="geometry" />
+        </mxCell>
+        <mxCell id="dns" value="" style="rounded=1;arcSize=8;strokeColor=#8794A5;dashed=1;strokeWidth=2;fillColor=#F6F2FF;html=1;" vertex="1" parent="1">
+          <mxGeometry x="555" y="125" width="390" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="dnsicon" value="" style="shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.route_53;fillColor=#8C4FFF;strokeColor=#ffffff;html=1;verticalLabelPosition=bottom;verticalAlign=top;aspect=fixed;" vertex="1" parent="1">
+          <mxGeometry x="575" y="143" width="58" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="dnsname" value="&lt;b&gt;Amazon Route 53 · Private Hosted Zone&lt;/b&gt;&lt;br&gt;app.internal · PLANNED" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontColor=#232F3E;fontSize=14;align=left;" vertex="1" parent="1">
+          <mxGeometry x="641" y="135" width="288" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="records" value="A: a.app.internal → 10.0.1.10&lt;br&gt;A: b.app.internal → 10.1.1.10" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontColor=#232F3E;fontSize=14;fontSize=13;align=left;" vertex="1" parent="1">
+          <mxGeometry x="575" y="202" width="350" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="eastregion" value="us-east-1 · N. Virginia" style="rounded=0;html=1;whiteSpace=wrap;verticalAlign=top;align=left;spacingTop=8;spacingLeft=12;fontSize=15;fontStyle=1;fontColor=#159E9C;strokeColor=#159E9C;strokeWidth=2;fillColor=#F8FFFF;dashed=1;container=0;" vertex="1" parent="1">
+          <mxGeometry x="65" y="300" width="500" height="535" as="geometry" />
+        </mxCell>
+        <mxCell id="eastvpc" value="vpc-east  |  10.0.0.0/16" style="rounded=0;html=1;whiteSpace=wrap;verticalAlign=top;align=left;spacingTop=8;spacingLeft=12;fontSize=15;fontStyle=1;fontColor=#8C4FFF;strokeColor=#8C4FFF;strokeWidth=2;fillColor=#FFFFFF;dashed=0;container=0;" vertex="1" parent="1">
+          <mxGeometry x="83" y="340" width="464" height="470" as="geometry" />
+        </mxCell>
+        <mxCell id="eaststate" value="VERIFIED · DNS resolution + hostnames enabled" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontColor=#232F3E;fontSize=14;fontSize=12;fontColor=#087D52;" vertex="1" parent="1">
+          <mxGeometry x="92" y="370" width="446" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="eastaz" value="us-east-1a" style="rounded=0;html=1;whiteSpace=wrap;verticalAlign=top;align=left;spacingTop=8;spacingLeft=12;fontSize=15;fontStyle=1;fontColor=#479AC2;strokeColor=#479AC2;strokeWidth=2;fillColor=none;dashed=1;container=0;" vertex="1" parent="1">
+          <mxGeometry x="100" y="410" width="430" height="220" as="geometry" />
+        </mxCell>
+        <mxCell id="eastsub" value="subnet-east  |  10.0.1.0/24" style="rounded=0;html=1;whiteSpace=wrap;verticalAlign=top;align=left;spacingTop=8;spacingLeft=12;fontSize=15;fontStyle=1;fontColor=#159E9C;strokeColor=#159E9C;strokeWidth=2;fillColor=#E4F5F5;dashed=0;container=0;" vertex="1" parent="1">
+          <mxGeometry x="118" y="443" width="394" height="169" as="geometry" />
+        </mxCell>
+        <mxCell id="eastsg" value="sg-east · planned" style="rounded=0;html=1;whiteSpace=wrap;verticalAlign=top;align=left;spacingTop=8;spacingLeft=12;fontSize=15;fontStyle=1;fontColor=#D94F45;strokeColor=#D94F45;strokeWidth=2;fillColor=none;dashed=1;container=0;" vertex="1" parent="1">
+          <mxGeometry x="184" y="475" width="262" height="121" as="geometry" />
+        </mxCell>
+        <mxCell id="eastec2" value="" style="shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.ec2;fillColor=#ED7100;strokeColor=#ffffff;html=1;verticalLabelPosition=bottom;verticalAlign=top;aspect=fixed;" vertex="1" parent="1">
+          <mxGeometry x="204" y="510" width="58" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="eastec2label" value="&lt;b&gt;ec2-east&lt;/b&gt;&lt;br&gt;t3.micro · 10.0.1.10&lt;br&gt;PLANNED" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontColor=#232F3E;fontSize=14;align=left;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="272" y="503" width="167" height="74" as="geometry" />
+        </mxCell>
+        <mxCell id="eastrt" value="" style="rounded=1;arcSize=6;strokeColor=#087D52;strokeWidth=2;dashed=0;fillColor=#F6F7FB;html=1;" vertex="1" parent="1">
+          <mxGeometry x="118" y="664" width="394" height="119" as="geometry" />
+        </mxCell>
+        <mxCell id="eastrticon" value="" style="shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.route_table;fillColor=#8C4FFF;strokeColor=#ffffff;html=1;verticalLabelPosition=bottom;verticalAlign=top;aspect=fixed;" vertex="1" parent="1">
+          <mxGeometry x="131" y="683" width="58" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="eastrtlabel" value="&lt;b&gt;rt-east&lt;/b&gt; · VERIFIED&lt;br&gt;10.0.0.0/16 → local&lt;br&gt;&lt;font color=&quot;#7952B3&quot;&gt;10.1.0.0/16 → pcx (planned)&lt;/font&gt;" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontColor=#232F3E;fontSize=14;align=left;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="200" y="672" width="298" height="97" as="geometry" />
+        </mxCell>
+        <mxCell id="eastassoc" value="Subnet association" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=2;endArrow=none;strokeColor=#087D52;dashed=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;fontSize=11;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="eastsub" target="eastrt">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eastdns" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=2;endArrow=none;strokeColor=#8C4FFF;dashed=1;exitX=0.12;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="dns" target="eastvpc">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="315" y="280" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="westregion" value="us-west-2 · Oregon" style="rounded=0;html=1;whiteSpace=wrap;verticalAlign=top;align=left;spacingTop=8;spacingLeft=12;fontSize=15;fontStyle=1;fontColor=#159E9C;strokeColor=#159E9C;strokeWidth=2;fillColor=#F8FFFF;dashed=1;container=0;" vertex="1" parent="1">
+          <mxGeometry x="935" y="300" width="500" height="535" as="geometry" />
+        </mxCell>
+        <mxCell id="westvpc" value="vpc-west  |  10.1.0.0/16" style="rounded=0;html=1;whiteSpace=wrap;verticalAlign=top;align=left;spacingTop=8;spacingLeft=12;fontSize=15;fontStyle=1;fontColor=#8C4FFF;strokeColor=#8C4FFF;strokeWidth=2;fillColor=#FFFFFF;dashed=0;container=0;" vertex="1" parent="1">
+          <mxGeometry x="953" y="340" width="464" height="470" as="geometry" />
+        </mxCell>
+        <mxCell id="weststate" value="UNVERIFIED · DNS resolution + hostnames required" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontColor=#232F3E;fontSize=14;fontSize=12;fontColor=#926514;" vertex="1" parent="1">
+          <mxGeometry x="962" y="370" width="446" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="westaz" value="AZ: TBD (proposed us-west-2a)" style="rounded=0;html=1;whiteSpace=wrap;verticalAlign=top;align=left;spacingTop=8;spacingLeft=12;fontSize=15;fontStyle=1;fontColor=#479AC2;strokeColor=#479AC2;strokeWidth=2;fillColor=none;dashed=1;container=0;" vertex="1" parent="1">
+          <mxGeometry x="970" y="410" width="430" height="220" as="geometry" />
+        </mxCell>
+        <mxCell id="westsub" value="subnet-west  |  10.1.1.0/24" style="rounded=0;html=1;whiteSpace=wrap;verticalAlign=top;align=left;spacingTop=8;spacingLeft=12;fontSize=15;fontStyle=1;fontColor=#159E9C;strokeColor=#159E9C;strokeWidth=2;fillColor=#E4F5F5;dashed=0;container=0;" vertex="1" parent="1">
+          <mxGeometry x="988" y="443" width="394" height="169" as="geometry" />
+        </mxCell>
+        <mxCell id="westsg" value="sg-west · planned" style="rounded=0;html=1;whiteSpace=wrap;verticalAlign=top;align=left;spacingTop=8;spacingLeft=12;fontSize=15;fontStyle=1;fontColor=#D94F45;strokeColor=#D94F45;strokeWidth=2;fillColor=none;dashed=1;container=0;" vertex="1" parent="1">
+          <mxGeometry x="1054" y="475" width="262" height="121" as="geometry" />
+        </mxCell>
+        <mxCell id="westec2" value="" style="shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.ec2;fillColor=#ED7100;strokeColor=#ffffff;html=1;verticalLabelPosition=bottom;verticalAlign=top;aspect=fixed;" vertex="1" parent="1">
+          <mxGeometry x="1074" y="510" width="58" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="westec2label" value="&lt;b&gt;ec2-west&lt;/b&gt;&lt;br&gt;t3.micro · 10.1.1.10&lt;br&gt;PLANNED" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontColor=#232F3E;fontSize=14;align=left;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="1142" y="503" width="167" height="74" as="geometry" />
+        </mxCell>
+        <mxCell id="westrt" value="" style="rounded=1;arcSize=6;strokeColor=#8794A5;strokeWidth=2;dashed=1;fillColor=#F6F7FB;html=1;" vertex="1" parent="1">
+          <mxGeometry x="988" y="664" width="394" height="119" as="geometry" />
+        </mxCell>
+        <mxCell id="westrticon" value="" style="shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.route_table;fillColor=#8C4FFF;strokeColor=#ffffff;html=1;verticalLabelPosition=bottom;verticalAlign=top;aspect=fixed;" vertex="1" parent="1">
+          <mxGeometry x="1001" y="683" width="58" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="westrtlabel" value="&lt;b&gt;rt-west&lt;/b&gt; · UNVERIFIED&lt;br&gt;10.1.0.0/16 → local&lt;br&gt;&lt;font color=&quot;#7952B3&quot;&gt;10.0.0.0/16 → pcx (planned)&lt;/font&gt;" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontColor=#232F3E;fontSize=14;align=left;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="1070" y="672" width="298" height="97" as="geometry" />
+        </mxCell>
+        <mxCell id="westassoc" value="Subnet association" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=2;endArrow=none;strokeColor=#8794A5;dashed=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;fontSize=11;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="westsub" target="westrt">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="westdns" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=2;endArrow=none;strokeColor=#8C4FFF;dashed=1;exitX=0.88;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="dns" target="westvpc">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1185" y="280" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="dnsass" value="VPC associations · planned" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontColor=#232F3E;fontSize=14;fontSize=12;fontColor=#7952B3;" vertex="1" parent="1">
+          <mxGeometry x="605" y="270" width="290" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="peer" value="" style="rounded=1;arcSize=8;strokeColor=#8794A5;dashed=1;strokeWidth=2;fillColor=#F6F2FF;html=1;" vertex="1" parent="1">
+          <mxGeometry x="600" y="450" width="300" height="165" as="geometry" />
+        </mxCell>
+        <mxCell id="peericon" value="" style="shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.vpc_peering;fillColor=#8C4FFF;strokeColor=#ffffff;html=1;verticalLabelPosition=bottom;verticalAlign=top;aspect=fixed;" vertex="1" parent="1">
+          <mxGeometry x="721" y="466" width="58" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="peerlabel" value="&lt;b&gt;Inter-region VPC Peering&lt;/b&gt;&lt;br&gt;Private IPv4 traffic · PLANNED&lt;br&gt;ping / curl via internal DNS" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontColor=#232F3E;fontSize=14;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="610" y="531" width="280" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="peere" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=2;endArrow=none;strokeColor=#7952B3;dashed=1;exitX=1;exitY=0.41;entryX=0;entryY=0.5;startArrow=classic;endArrow=classic;" edge="1" parent="1" source="eastvpc" target="peer">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="peerw" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=2;endArrow=none;strokeColor=#7952B3;dashed=1;exitX=1;exitY=0.5;entryX=0;entryY=0.41;startArrow=classic;endArrow=classic;" edge="1" parent="1" source="peer" target="westvpc">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="sgnote" value="&lt;b&gt;Planned security:&lt;/b&gt; ICMP / TCP 80 from peer CIDR&lt;br&gt;EC2 management access: TBD" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontColor=#232F3E;fontSize=14;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="585" y="640" width="330" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="account" value="Account topology: TBD&lt;br&gt;Verify same-account / cross-account permissions" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontColor=#232F3E;fontSize=14;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="585" y="720" width="330" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="legend" value="&lt;font color=&quot;#087D52&quot;&gt;&lt;b&gt;VERIFIED&lt;/b&gt;&lt;/font&gt; = East VPC, subnet, route table and association &amp;nbsp; | &amp;nbsp; &lt;font color=&quot;#926514&quot;&gt;&lt;b&gt;UNVERIFIED&lt;/b&gt;&lt;/font&gt; = West foundation &amp;nbsp; | &amp;nbsp; &lt;b&gt;PLANNED&lt;/b&gt; = future resources and routes" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontColor=#232F3E;fontSize=14;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="50" y="891" width="1400" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="foot" value="Project: VPC-Peering-PrivateDNS · Week 1 baseline · 10 Dec 2026 · No public domain registration · No NAT Gateway in baseline" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontColor=#232F3E;fontSize=14;fontSize=12;fontColor=#526477;" vertex="1" parent="1">
+          <mxGeometry x="50" y="930" width="1400" height="30" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
