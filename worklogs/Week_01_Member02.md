@@ -1,7 +1,6 @@
 # Worklog Tuần 1 – Thành viên 2
 
-- Họ và tên: Phạm Vĩ
-- MSSV: 24110387
+- Tài khoản GitHub — `PViii_206`
 - Repository: VPC-Peering-PrivateDNS
 
 ## 1. Nhiệm vụ và giờ làm
@@ -80,3 +79,5 @@ Learner Lab West hiển thị `Used $0 of $50` lúc 12:29 ngày 11/12/2026. East
 | E16 | Learner Lab Budget | [x] |
 | E17 | GitHub Commit History | [x] |
 | E18 | Research Notes (mục 5) | [x] |
+
+[9 ảnh đối chiếu R3 của thành viên 2](../evidence/week-1/member-02/) xác nhận hạ tầng West và ngân sách Learner Lab. [Danh mục minh chứng](../evidence/week-1/Evidence_Index.md) ghi rõ thời điểm chụp và các tag chưa được đối chiếu lại.

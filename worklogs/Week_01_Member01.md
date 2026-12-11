@@ -1,6 +1,6 @@
 # Worklog Week 01 · Thành viên 1
 
-- Họ tên và MSSV — Đỗ Quốc Vinh (`24110383`)
+- Tài khoản GitHub — `dqvinh1412-dev`
 - Vai trò — Networking & Infrastructure
 - Hạn nộp báo cáo — 11/12/2026
 - Số giờ — Khoảng **8 giờ**, theo ước tính hồi cứu
@@ -22,6 +22,8 @@
 - Kiểm tra ngân sách Learner Lab East lúc 10:44 ngày 11/12/2026. Giao diện hiển thị `Used $0 of $50` tại thời điểm kiểm tra.
 
 Thông số AWS đã kiểm tra nằm trong [thiết kế mạng](../docs/Network_Design.md). Ảnh minh chứng đã được phân loại và lưu cục bộ. Sáu ảnh chính đã được chèn vào báo cáo V2.
+
+[12 ảnh đối chiếu R3 của thành viên 1](../evidence/week-1/member-01/) gồm Knowledge Check, hạ tầng East và ngân sách Learner Lab. Thời gian và thông số trong [danh mục minh chứng](../evidence/week-1/Evidence_Index.md) lấy từ ảnh gốc.
 
 ### Phân bổ thời gian ước tính
 

@@ -1,6 +1,6 @@
 # Thiết kế mạng
 
-East và West nằm trong hai AWS Account khác nhau. Các thông số Week 01 dựa trên [báo cáo chung](../reports/Week_01_Group_Report_Final.docx) và [bản tóm tắt](../reports/Week_01_Submission_Final.md).
+East và West nằm trong hai AWS Account khác nhau. Các thông số Week 01 đã được đối chiếu với báo cáo chung và [danh mục minh chứng](../evidence/week-1/Evidence_Index.md).
 
 ## East · VERIFIED
 
@@ -24,7 +24,7 @@ Thông số dưới đây do thành viên 1 ghi nhận khi kiểm tra AWS Consol
 | Route | `10.0.0.0/16` → `local` (`Active`) |
 | Subnet Association | `subnet-east` đã liên kết với `rt-east` |
 | Project Tag | `VPC-Peering-PrivateDNS` |
-| Owner Tag | `24110383` |
+| Owner Tag | Có tag `Owner`. Giá trị MSSV dùng để đối chiếu trong bản nộp riêng. |
 
 Thành viên 1 đã kiểm tra tuyến `local`, Tags của các tài nguyên chính và Resource Map. East chưa có IGW hoặc tuyến mặc định ra Internet. Console báo không tải được DNS Firewall rule groups. Nguyên nhân đang chờ xác minh.
 

@@ -1,5 +1,19 @@
-# Minh chứng địa phương
-/evidence/
+# Chỉ theo dõi các bản sao minh chứng Week 01 đã rà soát
+/evidence/*
+!/evidence/week-1/
+/evidence/week-1/*
+!/evidence/week-1/Evidence_Index.md
+!/evidence/week-1/member-01/
+!/evidence/week-1/member-02/
+/evidence/week-1/member-01/*
+/evidence/week-1/member-02/*
+!/evidence/week-1/member-01/*.png
+!/evidence/week-1/member-02/*.png
+/evidence/**/*.zip
+
+# Bản báo cáo nháp và dữ liệu riêng tư
+/reports/*_V[0-9]*.docx
+/private/
 
 # AWS credentials và biến môi trường
 .aws/
