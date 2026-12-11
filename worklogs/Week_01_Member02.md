@@ -32,7 +32,7 @@
 | VPC | vpc-west | vpc-04d76da1493f176c0, 10.1.0.0/16 |
 | Subnet | subnet-west | subnet-0841e6b8559b20905, 10.1.1.0/24, us-west-2a |
 | Internet Gateway | — | igw-04c2bff847fc5cbc1 |
-| Route Table | rt-west | [rtb-ID của rt-west] |
+| Route Table | rt-west | [rtb-0d87b3c86ce20c4be] |
 | Security Group | ec2-west-sg | sg-05b61543a6d1e4163. Source: SSH My IP (/32); HTTP 10.0.0.0/16; ICMP 10.0.0.0/16 |
 
 DNS Resolution: Enabled. DNS Hostnames: Enabled.
