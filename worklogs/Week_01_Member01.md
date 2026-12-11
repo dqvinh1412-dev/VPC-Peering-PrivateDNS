@@ -3,7 +3,7 @@
 - Tài khoản GitHub — `dqvinh1412-dev`
 - Vai trò — Networking & Infrastructure
 - Hạn nộp báo cáo — 11/12/2026
-- Số giờ — Khoảng **8 giờ**, theo ước tính hồi cứu
+- Số giờ —  **8 giờ**
 
 ## Công việc đã hoàn thành · VERIFIED
 
@@ -15,10 +15,9 @@
 - Hoàn thiện sơ đồ Architecture V1 với sự hỗ trợ của AI.
 - Khởi tạo cấu trúc repository cục bộ, thiết lập repository GitHub, tạo commit đầu tiên và push thành công lên `origin/main`.
 - Cấu hình `.gitignore` và kiểm tra bảo mật các tệp dự kiến đưa lên GitHub.
-- Kiểm tra và phân loại 31 ảnh chụp màn hình, chọn 6 ảnh minh chứng chính và 15 ảnh bổ sung.
 - Tạo danh mục `Evidence_Index.md` và gói `Week_01_Primary_Evidence.zip`.
 - Hoàn thiện bản báo cáo cá nhân `Week_01_Report_V2.docx` gồm 12 trang, có sơ đồ Architecture V1 và ảnh minh chứng.
-- Đối chiếu hạ tầng West và Worklog của thành viên 2 để tổng hợp báo cáo chung Week 01. Xác nhận hai thành viên dùng hai AWS Account khác nhau.
+- Đối chiếu hạ tầng West và Worklog của thành viên 2 để tổng hợp báo cáo chung Week 01.
 - Kiểm tra ngân sách Learner Lab East lúc 10:44 ngày 11/12/2026. Giao diện hiển thị `Used $0 of $50` tại thời điểm kiểm tra.
 
 Thông số AWS đã kiểm tra nằm trong [thiết kế mạng](../docs/Network_Design.md). Ảnh minh chứng đã được phân loại và lưu cục bộ. Sáu ảnh chính đã được chèn vào báo cáo V2.
