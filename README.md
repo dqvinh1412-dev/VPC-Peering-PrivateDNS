@@ -10,6 +10,7 @@
 | Thành viên 2 | `PViii_206` · Compute, DNS & Monitoring |
 | Giai đoạn | Week 01 |
 | Hạn nộp báo cáo tuần 1 | 11/12/2026 |
+| Hạn nộp lại theo R3 | 12/12/2026 |
 
 ## Tiến độ
 
@@ -25,7 +26,7 @@ Các trạng thái phản ánh thông tin do thành viên dự án cung cấp. `
 - Thành viên 1 đã phân loại 31 ảnh chụp màn hình, chọn 6 ảnh minh chứng chính và 15 ảnh bổ sung, đồng thời hoàn thành danh mục `Evidence_Index.md`.
 - Ngày 11/12/2026, cả hai Learner Lab đều hiển thị `Used $0 of $50` tại thời điểm kiểm tra.
 - Thành viên 1 ghi nhận khoảng **8 giờ** theo ước tính hồi cứu. Thành viên 2 ghi nhận **6 giờ** theo Worklog đã chốt.
-- Giảng viên xác nhận nội dung báo cáo Week 01 đạt yêu cầu. Nhóm đang bổ sung minh chứng theo R3 để nộp lại.
+- Giảng viên xác nhận nội dung báo cáo Week 01 đạt yêu cầu. Repository hiện công khai và đã có 21 ảnh minh chứng R3 để nộp lại.
 - Thư mục `scripts/` và `iac/` chưa có mã triển khai Week 01. EC2, VPC Peering, Private Hosted Zone, `ping`, `curl` và kiểm thử thiếu route thuộc kế hoạch Week 02.
 
 ### Tài liệu và minh chứng
