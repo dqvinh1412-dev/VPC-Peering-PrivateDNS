@@ -7,36 +7,40 @@
 ## 1. Nhiệm vụ và giờ làm
 
 | STT | Nhiệm vụ | Giờ kế hoạch | Giờ thực tế |
+|---|---|---|---|
 | 1 | Nghiên cứu EC2, Route 53 Private Hosted Zone, DNS | 2 | 1,5 |
 | 2 | Nghiên cứu AWS Learner Lab, IAM, ngân sách | 1,5 | 1 |
 | 3 | Tạo/tham gia GitHub, chuẩn bị repository | 2 | 1 |
 | 4 | Tạo hạ tầng VPC West | 1,5 | 1,5 |
 | 5 | Thu thập minh chứng, viết báo cáo | 1 | 1 |
-| | **Tổng** | **8** | 6 |
+| | **Tổng** | **8** | **6** |
 
 ## 2. Nhật ký công việc
 
-| Ngày | Công việc | Giờ thực tế | AWS/tài nguyên | Minh chứng |
-| 9/12 | Nghiên cứu EC2, DNS, Private Hosted Zone | 1,5 | EC2, Route 53 | E18 |
+| Ngày | Công việc | Giờ thực tế | AWS/tài nguyên | Minh chứng | Vấn đề/cách xử lý |
+|---|---|---|---|---|---|
+| 9/12 | Nghiên cứu EC2, DNS, Private Hosted Zone | 1,5 | EC2, Route 53 | E18 | — |
 | 9/12 | Truy cập Learner Lab, tìm hiểu quy định, IAM, ngân sách | 1 | Learner Lab, IAM | E16 | Hết phiên thì Start Lab lại, không Reset |
-| 10/12 | Chuẩn bị repository và file worklog | 1 | GitHub | E17 |
-| 10/12 | Tạo VPC, subnet, IGW, route, Security Group, bật DNS | 1,5 | VPC (us-west-2) | E10–E15 |
+| 10/12 | Chuẩn bị repository và file worklog | 1 | GitHub | E17 | — |
+| 10/12 | Tạo VPC, subnet, IGW, route, Security Group, bật DNS | 1,5 | VPC (us-west-2) | E10–E15 | — |
 | 10/12 | Rà soát cấu hình và hoàn thiện báo cáo | 1 | VPC | E10–E18 | Xem mục 4 |
 
 ## 3. Hạ tầng VPC West (us-west-2)
 
 | Tài nguyên | Tên | ID / giá trị |
+|---|---|---|
 | VPC | vpc-west | vpc-04d76da1493f176c0, 10.1.0.0/16 |
-| Subnet | [subnet-west-a] | subnet-0841e6b8559b20905, 10.1.1.0/24, us-west-2a |
-| Internet Gateway | | igw-04c2bff847fc5cbc1 |
-| Route Table | [rt-west] | 165636105040 |
-| Security Group | ec2-west-sg | sg-05b61543a6d1e4163 (SSH, HTTP, ICMP; Source: 14.184.38.87/32| 10.0.0.0/16 | 10.0.0.0/16 ) |
+| Subnet | subnet-west | subnet-0841e6b8559b20905, 10.1.1.0/24, us-west-2a |
+| Internet Gateway | — | igw-04c2bff847fc5cbc1 |
+| Route Table | rt-west | [rtb-ID của rt-west] |
+| Security Group | ec2-west-sg | sg-05b61543a6d1e4163. Source: SSH My IP (/32); HTTP 10.0.0.0/16; ICMP 10.0.0.0/16 |
 
 DNS Resolution: Enabled. DNS Hostnames: Enabled.
 
 ## 4. Đối chiếu với phân công của nhóm
 
 | Hạng mục | Ban đầu | Yêu cầu | Trạng thái |
+|---|---|---|---|
 | Tên subnet | subnet-west-a | subnet-west | Đã sửa |
 | Route table | Main (rtb-0d87b3c86ce20c4be) | rt-west | Đã sửa |
 | Liên kết subnet | Chưa xác minh | Explicit với rt-west | Đã sửa |
