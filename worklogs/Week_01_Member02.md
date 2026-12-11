@@ -1,15 +1,73 @@
-# Worklog Week 01 · Thành viên 2
+# Worklog Tuần 1 – Thành viên 2
 
-- Họ tên và MSSV — 24110387
-- Phạm vi phụ trách — Hạ tầng phía West
-- Hạn nộp báo cáo — 11/12/2026
-- Số giờ — 6 giờ
+- Họ và tên: Phạm Vĩ
+- MSSV: 24110387
+- Repository: VPC-Peering-PrivateDNS
 
-Mục **VERIFIED** sẽ được cập nhật sau khi thành viên 2 cung cấp phần công việc đã hoàn thành và kết quả kiểm tra.
+## 1. Nhiệm vụ và giờ làm
 
-| Trạng thái | Nội dung |
-| --- | --- |
-| **UNVERIFIED** | Thiết kế phía West tại `us-west-2` gồm `vpc-west`, `subnet-west` và `rt-west`. Trạng thái triển khai, thông số thực tế và minh chứng đang chờ xác nhận. |
-| **PLANNED** | Phối hợp kiểm tra kết nối EC2 qua VPC Peering và phân giải DNS sau khi hai phía sẵn sàng. |
+| STT | Nhiệm vụ | Giờ kế hoạch | Giờ thực tế |
+| 1 | Nghiên cứu EC2, Route 53 Private Hosted Zone, DNS | 2 | 1,5 |
+| 2 | Nghiên cứu AWS Learner Lab, IAM, ngân sách | 1,5 | 1 |
+| 3 | Tạo/tham gia GitHub, chuẩn bị repository | 2 | 1 |
+| 4 | Tạo hạ tầng VPC West | 1,5 | 1,5 |
+| 5 | Thu thập minh chứng, viết báo cáo | 1 | 1 |
+| | **Tổng** | **8** | 6 |
 
-Xem [thiết kế mạng](../docs/Network_Design.md) để tra cứu các thông số dự kiến của West. Ảnh minh chứng sẽ được bổ sung khi hoàn thiện báo cáo.
+## 2. Nhật ký công việc
+
+| Ngày | Công việc | Giờ thực tế | AWS/tài nguyên | Minh chứng |
+| 9/12 | Nghiên cứu EC2, DNS, Private Hosted Zone | 1,5 | EC2, Route 53 | E18 |
+| 9/12 | Truy cập Learner Lab, tìm hiểu quy định, IAM, ngân sách | 1 | Learner Lab, IAM | E16 | Hết phiên thì Start Lab lại, không Reset |
+| 10/12 | Chuẩn bị repository và file worklog | 1 | GitHub | E17 |
+| 10/12 | Tạo VPC, subnet, IGW, route, Security Group, bật DNS | 1,5 | VPC (us-west-2) | E10–E15 |
+| 10/12 | Rà soát cấu hình và hoàn thiện báo cáo | 1 | VPC | E10–E18 | Xem mục 4 |
+
+## 3. Hạ tầng VPC West (us-west-2)
+
+| Tài nguyên | Tên | ID / giá trị |
+| VPC | vpc-west | vpc-04d76da1493f176c0, 10.1.0.0/16 |
+| Subnet | [subnet-west-a] | subnet-0841e6b8559b20905, 10.1.1.0/24, us-west-2a |
+| Internet Gateway | | igw-04c2bff847fc5cbc1 |
+| Route Table | [rt-west] | 165636105040 |
+| Security Group | ec2-west-sg | sg-05b61543a6d1e4163 (SSH, HTTP, ICMP; Source: 14.184.38.87/32| 10.0.0.0/16 | 10.0.0.0/16 ) |
+
+DNS Resolution: Enabled. DNS Hostnames: Enabled.
+
+## 4. Đối chiếu với phân công của nhóm
+
+| Hạng mục | Ban đầu | Yêu cầu | Trạng thái |
+| Tên subnet | subnet-west-a | subnet-west | Đã sửa |
+| Route table | Main (rtb-0d87b3c86ce20c4be) | rt-west | Đã sửa |
+| Liên kết subnet | Chưa xác minh | Explicit với rt-west | Đã sửa |
+| Tag Owner | Member-2 | MSSV | Đã sửa |
+| Auto-assign Public IPv4 | Không | Không | Đã kiểm tra |
+
+## 5. Research Notes (E18)
+
+- **EC2:** dịch vụ máy chủ ảo của AWS. Mỗi instance chạy trong một subnet, được tạo từ AMI, có instance type và Security Group.
+- **DNS:** phân giải tên miền thành địa chỉ IP. Bản ghi thường gặp: A (tên → IPv4), CNAME (tên → tên khác), PTR (IP → tên).
+- **Route 53 Private Hosted Zone:** vùng DNS nội bộ, chỉ phân giải trong các VPC được liên kết. VPC phải bật DNS Resolution và DNS Hostnames.
+- **VPC Peering:** kết nối riêng giữa hai VPC. CIDR không được trùng nhau, không có tính bắc cầu, cần thêm route ở cả hai phía.
+- **Security Group:** tường lửa mức instance, stateful, chỉ có luật cho phép.
+- **IAM:** quản lý danh tính và quyền theo nguyên tắc đặc quyền tối thiểu. Learner Lab giới hạn quyền IAM.
+- **Ngân sách:** theo dõi số dư trong Learner Lab (số liệu có thể cập nhật trễ), dừng EC2 khi không dùng.
+
+## 6. Khai báo sử dụng AI
+
+- **ChatGPT:** giải thích kiến thức AWS, hướng dẫn thao tác Console, kiểm tra cấu hình qua ảnh, hỗ trợ soạn Worklog.
+- **Claude:** soạn bản nháp Research Notes, sắp xếp thứ tự công việc còn lại.
+- **Phần tự thực hiện:** [ Thao tác trên AWS Console, chụp minh chứng, kiểm tra nội dung]
+
+## 7. Minh chứng
+
+| Mã | Nội dung | Đã lưu |
+| E10 | VPC West Details | [x] |
+| E11 | DNS Settings | [x] |
+| E12 | Subnet Details | [x] |
+| E13 | Internet Gateway | [x] |
+| E14 | Route Table | [x] |
+| E15 | Security Group | [x] |
+| E16 | Learner Lab Budget | [x] |
+| E17 | GitHub Commit History | [x] |
+| E18 | Research Notes (mục 5) | [x] |
