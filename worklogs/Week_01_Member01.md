@@ -3,7 +3,7 @@
 - Họ tên và MSSV — Đỗ Quốc Vinh (`24110383`)
 - Vai trò — Networking & Infrastructure
 - Hạn nộp báo cáo — 11/12/2026
-- Số giờ — Chờ xác nhận
+- Số giờ — Khoảng **8 giờ**, theo ước tính hồi cứu
 
 ## Công việc đã hoàn thành · VERIFIED
 
@@ -18,11 +18,22 @@
 - Kiểm tra và phân loại 31 ảnh chụp màn hình, chọn 6 ảnh minh chứng chính và 15 ảnh bổ sung.
 - Tạo danh mục `Evidence_Index.md` và gói `Week_01_Primary_Evidence.zip`.
 - Hoàn thiện bản báo cáo cá nhân `Week_01_Report_V2.docx` gồm 12 trang, có sơ đồ Architecture V1 và ảnh minh chứng.
+- Đối chiếu hạ tầng West và Worklog của thành viên 2 để tổng hợp báo cáo chung Week 01. Xác nhận hai thành viên dùng hai AWS Account khác nhau.
+- Kiểm tra ngân sách Learner Lab East lúc 10:44 ngày 11/12/2026. Giao diện hiển thị `Used $0 of $50` tại thời điểm kiểm tra.
 
 Thông số AWS đã kiểm tra nằm trong [thiết kế mạng](../docs/Network_Design.md). Ảnh minh chứng đã được phân loại và lưu cục bộ. Sáu ảnh chính đã được chèn vào báo cáo V2.
 
+### Phân bổ thời gian ước tính
+
+| Ngày | Công việc | Giờ ước tính |
+| --- | --- | ---: |
+| 04–10/12 | Phân tích đề tài, phân công, nghiên cứu Learner Lab và kiến thức mạng, hoàn thành Knowledge Check | 3 |
+| 10/12 | Triển khai và kiểm tra VPC, DNS, Subnet, Route Table, Subnet Association, Tags và Resource Map phía East | 2,25 |
+| 10–11/12 | Thiết kế Architecture V1, quản lý GitHub, phân loại ảnh và soạn báo cáo | 2,75 |
+| | **Tổng ước tính hồi cứu** | **8** |
+
 ## Các hạng mục sau Week 01
 
-- **UNVERIFIED** — Kết quả phía West, quan hệ AWS Account giữa hai thành viên và phương thức quản trị EC2 đang chờ xác nhận.
-- **PLANNED** — EC2, Security Group riêng, VPC Peering, Route 53 Private Hosted Zone và kiểm thử kết nối, phân giải DNS.
+- **UNVERIFIED** — Quyền cross-account trong Learner Lab và phương thức quản trị EC2 đang chờ xác nhận.
+- **PLANNED** — Triển khai EC2, VPC Peering và Route 53 Private Hosted Zone. Rà soát Security Group trước khi kiểm thử DNS, `ping` và `curl`.
 - CloudWatch và IaC chưa được triển khai trong Week 01.

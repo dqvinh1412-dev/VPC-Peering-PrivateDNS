@@ -31,19 +31,24 @@
 |---|---|---|
 | VPC | vpc-west | vpc-04d76da1493f176c0, 10.1.0.0/16 |
 | Subnet | subnet-west | subnet-0841e6b8559b20905, 10.1.1.0/24, us-west-2a |
-| Internet Gateway | — | igw-04c2bff847fc5cbc1 |
-| Route Table | rt-west | [rtb-0d87b3c86ce20c4be] |
+| Internet Gateway | igw-west | igw-04c2bff847fc5cbc1, Attached |
+| Main Route Table | — | rtb-0d87b3c86ce20c4be |
+| Route Table riêng đang dùng | Chưa có tag Name | rtb-02b5a6bd160eaed27, Main: No |
 | Security Group | ec2-west-sg | sg-05b61543a6d1e4163. Source: SSH My IP (/32); HTTP 10.0.0.0/16; ICMP 10.0.0.0/16 |
 
 DNS Resolution: Enabled. DNS Hostnames: Enabled.
+
+Ảnh ngày 11/12/2026 xác nhận `subnet-west` liên kết trực tiếp với `rtb-02b5a6bd160eaed27`. Tuyến `10.1.0.0/16 → local` và `0.0.0.0/0 → igw-west` đều `Active`. Subnet và IGW có đủ `Name`, `Project`, `Owner`. Route Table riêng có `Project` và `Owner`, chưa có `Name`. Tags của VPC và Security Group chưa được đối chiếu lại bằng ảnh mới.
+
+Learner Lab West hiển thị `Used $0 of $50` lúc 12:29 ngày 11/12/2026. East và West dùng hai AWS Account khác nhau. Nhóm sẽ kiểm tra quyền cross-account trước khi triển khai Peering và liên kết Private Hosted Zone trong Week 02.
 
 ## 4. Đối chiếu với phân công của nhóm
 
 | Hạng mục | Ban đầu | Yêu cầu | Trạng thái |
 |---|---|---|---|
 | Tên subnet | subnet-west-a | subnet-west | Đã sửa |
-| Route table | Main (rtb-0d87b3c86ce20c4be) | rt-west | Đã sửa |
-| Liên kết subnet | Chưa xác minh | Explicit với rt-west | Đã sửa |
+| Route table | Main (rtb-0d87b3c86ce20c4be) | Dùng Route Table riêng | Đã chuyển sang rtb-02b5a6bd160eaed27. Tag Name còn thiếu |
+| Liên kết subnet | Chưa xác minh | Explicit với Route Table riêng | Đã xác nhận ngày 11/12 |
 | Tag Owner | Member-2 | MSSV | Đã sửa |
 | Auto-assign Public IPv4 | Không | Không | Đã kiểm tra |
 

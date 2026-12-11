@@ -11,6 +11,7 @@ Nhóm ghi nhận việc sử dụng ChatGPT và công cụ AI trong các công v
 | Ảnh minh chứng | Codex hỗ trợ nhận diện nội dung, kiểm tra, phân loại và đặt tên ảnh minh chứng do sinh viên cung cấp. |
 | Sơ đồ Architecture V1 | Hỗ trợ sinh XML cho Draw.io |
 | Tài liệu Markdown và Git | Codex hỗ trợ khởi tạo repository và tài liệu Markdown. |
-| Báo cáo Word | ChatGPT hỗ trợ soạn báo cáo, tổng hợp thông số kỹ thuật, chèn ảnh và trình bày báo cáo cá nhân Week 01. |
+| Báo cáo Word và bản tóm tắt Week 01 | ChatGPT hỗ trợ tổng hợp báo cáo chung, đối chiếu thông số kỹ thuật, chèn ảnh, trình bày báo cáo Word và soạn bản tóm tắt Markdown. |
+| Research Notes và Worklog thành viên 2 | ChatGPT hỗ trợ giải thích EC2, DNS, IAM, hướng dẫn thao tác và soạn Worklog. Claude hỗ trợ soạn bản nháp Research Notes và sắp xếp các việc còn lại. |
 
-Sinh viên trực tiếp triển khai tài nguyên AWS, kiểm tra kết quả thực tế và chịu trách nhiệm về nội dung nộp. Kết quả `VERIFIED` dựa trên thông tin thành viên dự án đã kiểm tra. Thông tin còn chờ xác nhận được ghi `UNVERIFIED` và cấu hình dự kiến được ghi `PLANNED`.
+Hai sinh viên trực tiếp triển khai tài nguyên AWS, chụp và đối chiếu minh chứng trên AWS Console, kiểm tra CIDR, ID, DNS, tuyến và trạng thái tài nguyên. Hai thành viên chịu trách nhiệm về số liệu và nội dung báo cáo. Kết quả `VERIFIED` dựa trên thông tin thành viên dự án đã kiểm tra. Thông tin còn chờ xác nhận được ghi `UNVERIFIED` và cấu hình dự kiến được ghi `PLANNED`.
