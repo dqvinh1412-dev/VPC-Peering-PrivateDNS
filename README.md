@@ -40,6 +40,6 @@ Các trạng thái phản ánh thông tin do thành viên dự án cung cấp. `
 
 Các thay đổi thực tế cần phản ánh trong Architecture V2 được ghi ở mục [Ghi chú cho Architecture V2](docs/Network_Design.md#ghi-chú-cho-architecture-v2).
 
-`evidence/week-1/` chứa các bản sao đã rà soát để đối chiếu. Kho ảnh gốc và ZIP được giữ cục bộ tại `evidence/week-01/`. Báo cáo chính thức dùng cho việc nộp riêng trên hệ thống.
+Bản sao minh chứng Week 01 nằm trong `evidence/week-1/`. Báo cáo chính thức dùng để nộp riêng trên hệ thống.
 
 Giữ AWS credentials, private keys và tài liệu AWS Academy có nhãn *Confidential – Do Not Distribute* ngoài repository.
