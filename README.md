@@ -8,11 +8,28 @@
 | Nhóm | 2 thành viên |
 | Thành viên 1 | `dqvinh1412-dev` · Networking & Infrastructure |
 | Thành viên 2 | `PViii_206` · Compute, DNS & Monitoring |
-| Giai đoạn | Week 01 |
+| Giai đoạn | Week 02 · Thực hành ngày 17/12/2026 |
 | Hạn nộp báo cáo tuần 1 | 11/12/2026 |
 | Hạn nộp lại theo R3 | 12/12/2026 |
 
-## Tiến độ
+## Week 02
+
+Ngày **17/12/2026**, nhóm kiểm thử thành công VPC Peering và Private DNS giữa hai AWS Account tại hai Region. Peering ở trạng thái **Active** và cả hai Route Table có tuyến tới CIDR của VPC đối diện.
+
+| Phía | VPC / subnet | EC2 và HTTP |
+| --- | --- | --- |
+| East · `us-east-1` | `10.0.0.0/16` / `10.0.1.0/24` | `ec2-east` · `10.0.1.10` · private-only · Python HTTP Server tạm thời trên TCP 80 |
+| West · `us-west-2` | `10.1.0.0/16` / `10.1.1.0/24` | `ec2-west` · `10.1.1.194` · có Public IP lúc thử · Apache |
+
+Hai EC2 dùng private IP khi kết nối liên VPC. Private Hosted Zone `app.internal` thuộc tài khoản West và liên kết với cả hai VPC. `a.app.internal` trỏ đến `10.0.1.10` và `b.app.internal` trỏ đến `10.1.1.194`, TTL 60 giây.
+
+Ping bằng IP và DNS đều nhận **4/4 gói, 0% packet loss** theo cả hai hướng. Các lượt HTTP thành công trả về **200 OK**. Bài kiểm thử thiếu route chưa chạy và dự kiến thực hiện ở tuần 4. Phiên Learner Lab đã kết thúc. Kết quả mô tả trạng thái tại thời điểm kiểm thử.
+
+- [Architecture V2 (Draw.io)](architecture/Architecture_V2.drawio) · [Sơ đồ xem nhanh](architecture/Architecture_V2.svg)
+- [Triển khai và cleanup](docs/Week_02_Deployment.md) · [Kết quả kiểm thử thực tế](docs/Week_02_Test_Results.md) · [Danh mục minh chứng](evidence/week-2/Evidence_Index.md)
+- [Script tái hiện Peering và Private DNS](scripts/week-02/configure.py) · [Script kiểm thử](scripts/week-02/verify.py). Hai script mới được kiểm tra cục bộ và chưa chạy trên AWS.
+
+## Mốc triển khai Week 01
 
 - **VERIFIED** — Hai thành viên đã triển khai hạ tầng nền tảng East và West trên hai AWS Account khác nhau. `subnet-east` liên kết `rt-east`. `subnet-west` liên kết trực tiếp với Route Table riêng `rtb-02b5a6bd160eaed27`, có tuyến `local` và tuyến mặc định qua `igw-west` đều `Active`.
 - **UNVERIFIED** — Tags của VPC và Security Group phía West chưa được đối chiếu lại bằng ảnh ngày 11/12. Quyền cross-account trong Learner Lab và phương thức quản trị EC2 đang chờ xác nhận.
@@ -27,7 +44,7 @@ Các trạng thái phản ánh thông tin do thành viên dự án cung cấp. `
 - Ngày 11/12/2026, cả hai Learner Lab đều hiển thị `Used $0 of $50` tại thời điểm kiểm tra.
 - Thành viên 1 ghi nhận khoảng **8 giờ** theo ước tính hồi cứu. Thành viên 2 ghi nhận **6 giờ** theo Worklog đã chốt.
 - Giảng viên xác nhận nội dung báo cáo Week 01 đạt yêu cầu. Repository hiện công khai và đã có 21 ảnh minh chứng R3 để nộp lại.
-- Thư mục `scripts/` và `iac/` chưa có mã triển khai Week 01. EC2, VPC Peering, Private Hosted Zone, `ping`, `curl` và kiểm thử thiếu route thuộc kế hoạch Week 02.
+- Week 01 triển khai qua Console và chưa phát sinh mã tự động hóa. Kết quả EC2, Peering, Private Hosted Zone, `ping` và `curl` được ghi nhận ở Week 02.
 
 ### Tài liệu và minh chứng
 
@@ -39,8 +56,10 @@ Các trạng thái phản ánh thông tin do thành viên dự án cung cấp. `
 - [Minh chứng thành viên 1](evidence/week-1/member-01/) và [minh chứng thành viên 2](evidence/week-1/member-02/)
 - [Danh mục minh chứng Week 01](evidence/week-1/Evidence_Index.md)
 
-Các thay đổi thực tế cần phản ánh trong Architecture V2 được ghi ở mục [Ghi chú cho Architecture V2](docs/Network_Design.md#ghi-chú-cho-architecture-v2).
+Thiết kế Week 01 được lưu trong [tài liệu thiết kế mạng](docs/Network_Design.md).
 
 Bản sao minh chứng Week 01 nằm trong `evidence/week-1/`. Báo cáo chính thức dùng để nộp riêng trên hệ thống.
+
+Kho gốc Week 01 nằm ở `evidence/week-01/` và được Git bỏ qua. Week 02 dùng `evidence/week-2/` cho danh mục, còn ảnh gốc nằm ở `Report_week2/` ngoài repository. Các thư mục `week-02/`, `week-03/` và `week-04/` là chỗ giữ trống từ khi khởi tạo.
 
 Giữ AWS credentials, private keys và tài liệu AWS Academy có nhãn *Confidential – Do Not Distribute* ngoài repository.

@@ -1,4 +1,4 @@
-# Chỉ theo dõi các bản sao minh chứng Week 01 đã rà soát
+# Minh chứng đã rà soát và danh mục Week 02
 /evidence/*
 !/evidence/week-1/
 /evidence/week-1/*
@@ -9,6 +9,9 @@
 /evidence/week-1/member-02/*
 !/evidence/week-1/member-01/*.png
 !/evidence/week-1/member-02/*.png
+!/evidence/week-2/
+/evidence/week-2/*
+!/evidence/week-2/Evidence_Index.md
 /evidence/**/*.zip
 
 # Bản báo cáo nháp và dữ liệu riêng tư
