@@ -29,6 +29,8 @@ Ping bằng IP và DNS đều nhận **4/4 gói, 0% packet loss** theo cả hai 
 - [Triển khai và cleanup](docs/Week_02_Deployment.md) · [Kết quả kiểm thử thực tế](docs/Week_02_Test_Results.md) · [Danh mục minh chứng](evidence/week-2/Evidence_Index.md)
 - [Script tái hiện Peering và Private DNS](scripts/week-02/configure.py) · [Script kiểm thử](scripts/week-02/verify.py). Hai script mới được kiểm tra cục bộ và chưa chạy trên AWS.
 
+- Worklog Week 02: [TV1](worklogs/Week_02_Member01.md) **8 giờ 10 phút** và [TV2](worklogs/Week_02_Member02.md) **8 giờ**. Đóng góp GitHub đã đối chiếu gồm [577120c](https://github.com/dqvinh1412-dev/VPC-Peering-PrivateDNS/commit/577120c), [2d827e1](https://github.com/dqvinh1412-dev/VPC-Peering-PrivateDNS/commit/2d827e1) và [8369f68](https://github.com/dqvinh1412-dev/VPC-Peering-PrivateDNS/commit/8369f68).
+
 ## Mốc triển khai Week 01
 
 - **VERIFIED** — Hai thành viên đã triển khai hạ tầng nền tảng East và West trên hai AWS Account khác nhau. `subnet-east` liên kết `rt-east`. `subnet-west` liên kết trực tiếp với Route Table riêng `rtb-02b5a6bd160eaed27`, có tuyến `local` và tuyến mặc định qua `igw-west` đều `Active`.
@@ -51,7 +53,6 @@ Các trạng thái phản ánh thông tin do thành viên dự án cung cấp. `
 - [Sơ đồ thiết kế ban đầu Architecture V1 (Draw.io)](architecture/Architecture_V1.drawio) và [bản PNG](architecture/Architecture_V1.png)
 - [Thiết kế mạng và thông số triển khai](docs/Network_Design.md)
 - [Các dịch vụ AWS và trạng thái sử dụng](docs/AWS_Services.md)
-- [Khai báo sử dụng AI](docs/AI_Usage.md)
 - [Worklog Week 01 của thành viên 1](worklogs/Week_01_Member01.md) và [thành viên 2](worklogs/Week_01_Member02.md)
 - [Minh chứng thành viên 1](evidence/week-1/member-01/) và [minh chứng thành viên 2](evidence/week-1/member-02/)
 - [Danh mục minh chứng Week 01](evidence/week-1/Evidence_Index.md)
