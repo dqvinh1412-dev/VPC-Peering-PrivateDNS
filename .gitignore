@@ -78,3 +78,14 @@ crash.*.log
 ~$*
 .DS_Store
 Thumbs.db
+# Python / monitoring local artifacts
+.venv/
+__pycache__/
+*.py[cod]
+monitoring-report.json
+.pytest_cache/
+.vscode/
+!/evidence/week-3/member-02/
+/evidence/week-3/member-02/*
+!/evidence/week-3/member-02/*-sanitized.png
+!/evidence/week-3/member-02/README.md
