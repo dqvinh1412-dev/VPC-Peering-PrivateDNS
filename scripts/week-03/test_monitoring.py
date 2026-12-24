@@ -75,11 +75,11 @@ class MonitoringHelpersTests(unittest.TestCase):
         cloudwatch.get_dashboard.return_value = {
             "Status": "ACTIVE",
             "DashboardBody": '{"widgets":['
-                '{"properties":{"metrics":[["AWS/EC2","CPUUtilization","InstanceId","i-0123456789abcdef0"]]}},'
-                '{"properties":{"metrics":[["AWS/EC2","NetworkIn","InstanceId","i-0123456789abcdef0"]]}},'
-                '{"properties":{"metrics":[["AWS/EC2","NetworkOut","InstanceId","i-0123456789abcdef0"]]}},'
-                '{"properties":{"metrics":[["AWS/EC2","StatusCheckFailed","InstanceId","i-0123456789abcdef0"]]}},'
-                '{"properties":{"annotations":{"alarms":["ec2-west-cpu-high"]}}}'
+                '{"type":"metric","properties":{"metrics":[["AWS/EC2","CPUUtilization","InstanceId","i-0123456789abcdef0"]]}},'
+                '{"type":"metric","properties":{"metrics":[["AWS/EC2","NetworkIn","InstanceId","i-0123456789abcdef0"]]}},'
+                '{"type":"metric","properties":{"metrics":[["AWS/EC2","NetworkOut","InstanceId","i-0123456789abcdef0"]]}},'
+                '{"type":"metric","properties":{"metrics":[["AWS/EC2","StatusCheckFailed","InstanceId","i-0123456789abcdef0"]]}},'
+                '{"type":"alarm","properties":{"alarms":["arn:aws:cloudwatch:us-west-2:123456789012:alarm:ec2-west-cpu-high"]}}'
             ']}'
         }
 

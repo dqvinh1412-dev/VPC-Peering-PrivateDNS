@@ -64,7 +64,25 @@ python -m unittest discover -s scripts/week-03 -p "test_*.py" -v
 
 Expected result: all 9 monitoring tests pass (32 tests total when discovered together with `test_network_audit.py`). A passing unit test validates local query-building/report-processing logic; it does not prove that live AWS permissions or live CloudWatch data are available.
 
-## 5. Evidence checklist
+## 5. Live AWS execution result (2026-12-24)
+
+Executed read-only with temporary Learner Lab credentials configured locally outside the repository. Command:
+
+```powershell
+python scripts/week-03/monitoring.py --region us-west-2 --instance-id i-0fd741ecc4f0bf8e4 --alarm-name ec2-west-cpu-high --dashboard-name ec2-west-monitoring-dashboard --lookback-minutes 30
+```
+
+Observed result at `2026-12-24T13:38:12+00:00` (20:38 ICT):
+
+- `ec2-west` (`i-0fd741ecc4f0bf8e4`, `t3.micro`, `10.1.1.194`) was **stopped** at the time of this check. Private IP matches the project record.
+- Four EC2 metrics returned `Complete` for their latest datapoints in the 30-minute window: `CPUUtilization` Average `0.50%`, `NetworkIn` Sum `1821 B`, `NetworkOut` Sum `2279 B`, `StatusCheckFailed` Maximum `0`. Datapoints around `13:08–13:13 UTC` reflect the instance before/at stop, not a running-instance observation.
+- Alarm `ec2-west-cpu-high` existed with `GreaterThanThreshold 80`, period `300 s`, 2 of 2 datapoints, and state `INSUFFICIENT_DATA` (`Insufficient Data: 2 datapoints were unknown.`). Earlier in the console session it was observed as `OK`; the current state reflects missing recent datapoints while the instance is stopped.
+- Dashboard `ec2-west-monitoring-dashboard` was found with 5 widgets: all four expected EC2 metrics and one alarm widget referencing `ec2-west-cpu-high`. No expected metric was missing.
+- `errors`: empty. No permission errors occurred.
+
+This live run confirms the script's read access (`ec2:DescribeInstances`, `cloudwatch:GetMetricData`, `cloudwatch:DescribeAlarms`, `cloudwatch:GetDashboard`) and the persisted monitoring configuration. It does not re-verify Apache, DNS, ping, or HTTP on a running instance; those were recorded separately during the active Lab session.
+
+## 6. Evidence checklist
 
 - [ ] EC2 West details and 2/2 status checks.
 - [ ] Apache `active (running)`.
@@ -73,11 +91,12 @@ Expected result: all 9 monitoring tests pass (32 tests total when discovered tog
 - [ ] West-to-East ping and HTTP tests.
 - [ ] CloudWatch metric charts for the four EC2 metrics.
 - [ ] `ec2-west-cpu-high` alarm state.
-- [ ] Saved dashboard containing all four metrics and the alarm widget (if added).
+- [ ] Saved dashboard containing all four metrics and the alarm widget.
 - [ ] Sanitized evidence uploaded to `evidence/week-3/member-02/`.
-- [ ] Unit test output and monitoring script execution output.
+- [x] Unit test output (32/32 passed locally).
+- [x] Monitoring script live execution output (recorded in Section 5; raw JSON kept locally).
 
-## 6. Limitations
+## 7. Limitations
 
 - Basic EC2 monitoring commonly publishes metrics at 5-minute intervals; an empty or delayed chart is not automatically an instance failure.
 - Missing metric data is reported as missing, not converted to zero.

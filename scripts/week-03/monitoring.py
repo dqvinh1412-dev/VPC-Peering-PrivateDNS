@@ -134,7 +134,10 @@ def dashboard_summary(cloudwatch_client: Any, dashboard_name: str) -> dict[str, 
                     found_metrics.add(metric_name)
         for annotation in properties.get("annotations", {}).get("alarms", []) or []:
             if isinstance(annotation, str):
-                referenced_alarms.add(annotation)
+                referenced_alarms.add(annotation.rsplit(":", 1)[-1])
+        for arn in properties.get("alarms", []) or []:
+            if isinstance(arn, str):
+                referenced_alarms.add(arn.rsplit(":", 1)[-1])
 
     return {
         "name": dashboard_name,
