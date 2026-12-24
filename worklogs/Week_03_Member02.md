@@ -21,7 +21,7 @@
 | 24/12/2026 | [fill] | [fill] | [fill] | Configured CloudWatch EC2 metrics: CPUUtilization, NetworkIn, NetworkOut, StatusCheckFailed. | W3 CloudWatch metric charts |
 | 24/12/2026 | [fill] | [fill] | [fill] | Created CPU alarm `ec2-west-cpu-high` (Average, 5-minute period, threshold above 80%, 2 of 2 datapoints); alarm showed OK. | W3 CloudWatch alarm |
 | 24/12/2026 | [fill] | [fill] | [fill] | Created Dashboard `ec2-west-monitoring-dashboard` with four metrics and added the alarm widget. | W3 CloudWatch dashboard |
-| 24/12/2026 | [fill] | [fill] | [fill] | Prepared and locally tested the read-only monitoring script and unit tests. | `scripts/week-03/`; 5 unit tests passed locally; live AWS run pending |
+| 24/12/2026 | [fill] | [fill] | [fill] | Prepared and locally tested the read-only monitoring script and unit tests, including dashboard verification and permission-error isolation. | `scripts/week-03/`; 9 monitoring unit tests passed locally (32 tests total with `test_network_audit.py`); live AWS run pending |
 
 **Actual total hours:** [sum actual time entries]
 
