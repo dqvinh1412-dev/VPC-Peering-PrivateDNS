@@ -12,6 +12,13 @@
 !/evidence/week-2/
 /evidence/week-2/*
 !/evidence/week-2/Evidence_Index.md
+!/evidence/week-2/member-01/
+!/evidence/week-2/member-02/
+/evidence/week-2/member-01/*
+/evidence/week-2/member-02/*
+!/evidence/week-2/member-01/*-sanitized.png
+!/evidence/week-2/member-02/*-sanitized.png
+/Report_week2/
 /evidence/**/*.zip
 
 # Bản báo cáo nháp và dữ liệu riêng tư

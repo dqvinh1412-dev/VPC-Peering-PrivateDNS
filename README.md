@@ -31,6 +31,10 @@ Ping bằng IP và DNS đều nhận **4/4 gói, 0% packet loss** theo cả hai 
 
 - Worklog Week 02: [TV1](worklogs/Week_02_Member01.md) **8 giờ 10 phút** và [TV2](worklogs/Week_02_Member02.md) **8 giờ**. Đóng góp GitHub đã đối chiếu gồm [577120c](https://github.com/dqvinh1412-dev/VPC-Peering-PrivateDNS/commit/577120c), [2d827e1](https://github.com/dqvinh1412-dev/VPC-Peering-PrivateDNS/commit/2d827e1) và [8369f68](https://github.com/dqvinh1412-dev/VPC-Peering-PrivateDNS/commit/8369f68).
 
+### Đóng góp từ Week 03
+
+Theo phản hồi của giảng viên, mỗi thành viên dùng tài khoản GitHub của mình (TV1 `dqvinh1412-dev`, TV2 `PViii-206`) để tự review, commit và push phần kỹ thuật thực tế được phân công. Mỗi người có commit kỹ thuật riêng. Lịch sử Week 02 được giữ nguyên.
+
 ## Mốc triển khai Week 01
 
 - **VERIFIED** — Hai thành viên đã triển khai hạ tầng nền tảng East và West trên hai AWS Account khác nhau. `subnet-east` liên kết `rt-east`. `subnet-west` liên kết trực tiếp với Route Table riêng `rtb-02b5a6bd160eaed27`, có tuyến `local` và tuyến mặc định qua `igw-west` đều `Active`.
@@ -61,6 +65,6 @@ Thiết kế Week 01 được lưu trong [tài liệu thiết kế mạng](docs/
 
 Bản sao minh chứng Week 01 nằm trong `evidence/week-1/`. Báo cáo chính thức dùng để nộp riêng trên hệ thống.
 
-Kho gốc Week 01 nằm ở `evidence/week-01/` và được Git bỏ qua. Week 02 dùng `evidence/week-2/` cho danh mục, còn ảnh gốc nằm ở `Report_week2/` ngoài repository. Các thư mục `week-02/`, `week-03/` và `week-04/` là chỗ giữ trống từ khi khởi tạo.
+Kho gốc Week 01 nằm ở `evidence/week-01/` và được Git bỏ qua. Week 02 lưu danh mục và 18 ảnh minh chứng đã che thông tin định danh trong `evidence/week-2/`. Ảnh gốc và ZIP minh chứng được lưu tại `Report_week2/` ngoài repository. Các thư mục `week-02/`, `week-03/` và `week-04/` là chỗ giữ trống từ khi khởi tạo.
 
 Giữ AWS credentials, private keys và tài liệu AWS Academy có nhãn *Confidential – Do Not Distribute* ngoài repository.
