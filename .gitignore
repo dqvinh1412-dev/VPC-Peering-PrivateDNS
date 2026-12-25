@@ -19,13 +19,16 @@
 !/evidence/week-2/member-01/*-sanitized.png
 !/evidence/week-2/member-02/*-sanitized.png
 /Report_week2/
-# Week 03: danh mục chung và bản PNG đã che của TV1
+# Week 03: danh mục chung và bản PNG đã rà soát của cả hai thành viên
 !/evidence/week-3/
 /evidence/week-3/*
 !/evidence/week-3/Evidence_Index.md
 !/evidence/week-3/member-01/
 /evidence/week-3/member-01/*
 !/evidence/week-3/member-01/*-sanitized.png
+!/evidence/week-3/member-02/
+/evidence/week-3/member-02/*
+!/evidence/week-3/member-02/*-sanitized.png
 /Report_week3/
 /Week_03_TV1_Minh_chung_goc.zip
 /evidence/**/*.zip
@@ -82,11 +85,10 @@ Thumbs.db
 .venv/
 __pycache__/
 *.py[cod]
-monitoring-report.json
+monitoring-report*.json
+monitoring-*.json
+*.log
+*.rar
+*.zip
 .pytest_cache/
 .vscode/
-!/evidence/week-3/member-02/
-/evidence/week-3/member-02/*
-!/evidence/week-3/member-02/*-sanitized.png
-!/evidence/week-3/member-02/README.md
-!/evidence/week-3/member-02/Evidence_Index.md

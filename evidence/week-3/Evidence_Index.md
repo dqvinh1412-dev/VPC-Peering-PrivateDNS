@@ -1,12 +1,12 @@
 # Minh chứng Week 03
 
-[Kiểm thử kết nối](../../docs/Week_03_Test_Results.md) · [Rà soát bảo mật East](../../docs/Week_03_Security_Audit.md) · [Worklog TV1](../../worklogs/Week_03_Member01.md)
+[Kiểm thử kết nối](../../docs/Week_03_Test_Results.md) · [Rà soát bảo mật](../../docs/Week_03_Security_Review.md) · [Giám sát West](../../docs/Week_03_Monitoring.md) · [Worklog TV1](../../worklogs/Week_03_Member01.md) · [Worklog TV2](../../worklogs/Week_03_Member02.md)
+
+36 ảnh đã rà soát. Giờ ICT (UTC+7). Bản công khai che định danh trực tiếp trên ảnh. Bản gốc lưu ngoài Git.
 
 ## Thành viên 1 · East · 24/12/2026
 
 18 ảnh chính và 1 ảnh phụ lục. Mã 08–09 dùng chung một ảnh. Giờ ghi theo ICT (UTC+7), lấy từ lệnh `date` hoặc đồng hồ trên ảnh. Dấu — biểu thị ảnh không hiển thị giờ chụp. Thời điểm tải tệp lên không được dùng làm giờ chụp.
-
-Mỗi bản PNG đã che định danh trực tiếp trên điểm ảnh. Kho gốc, danh mục và mã SHA-256 đối chiếu được giữ riêng ngoài Git.
 
 ### Hạ tầng và dịch vụ East
 
@@ -41,3 +41,29 @@ Mỗi bản PNG đã che định danh trực tiếp trên điểm ảnh. Kho g�
 | Ảnh | Giờ ICT | Cách diễn giải |
 | --- | --- | --- |
 | [P01](member-01/p01-wrong-test-source-sanitized.png) | 16:24:03 | Ping từ CloudShell mất 100% gói dù tên West phân giải đúng. Loại lượt này khỏi thống kê giữa hai EC2. Ảnh 15 ghi lại lần thử đúng nguồn. |
+
+## Thành viên 2 · West và DNS
+
+14 ảnh ngày 24/12/2026 từ GitHub và 3 ảnh ngày 25/12/2026 trích từ Word bàn giao. Mã ảnh theo danh mục của TV2. W3-02 chưa có ảnh riêng. Giờ chụp khác với giờ cập nhật trạng thái trong AWS.
+
+| Ảnh | Ngày giờ ICT | Nội dung quan sát được |
+| --- | --- | --- |
+| [W3-01](member-02/W3-01_EC2_West_Details-sanitized.png) | 24/12 · 16:24 | EC2 West, `subnet-west`, `10.1.1.194`, LabRole và IMDSv2 Required. Tab Networking không hiển thị số status check. |
+| [W3-03](member-02/W3-03_Apache_Active-sanitized.png) | 24/12 · 16:28 | `httpd` active, lắng nghe TCP 80 sau khi sửa lệnh dán đôi. |
+| [W3-04](member-02/W3-04_HTTP_Localhost_200-sanitized.png) | 24/12 · 16:29 | Apache trả HTTP 200 trên localhost và nội dung West. |
+| [W3-05](member-02/W3-05_DNS_Resolution_West-sanitized.png) | 24/12 · 16:34 | `a.app.internal` → `10.0.1.10` và `b.app.internal` → `10.1.1.194` từ West. |
+| [W3-06](member-02/W3-06_Ping_West_to_East_PrivateIP-sanitized.png) | 24/12 · 16:36 | Ping `10.0.1.10` nhận 4/4 gói, mất 0%. |
+| [W3-06b](member-02/W3-06b_Ping_and_HTTP_West_to_East_DNS-sanitized.png) | 24/12 · 16:44 | Ping `a.app.internal` nhận 4/4 gói. HTTP qua DNS trả 200 và nội dung East. |
+| [W3-07](member-02/W3-07_HTTP_West_to_East-sanitized.png) | 24/12 · 16:37 | HTTP qua `10.0.1.10` trả 200 và nội dung East. |
+| [W3-08](member-02/W3-08_CloudWatch_CPUUtilization-sanitized.png) | 24/12 · 16:50 | CPUUtilization · Average, 300 giây. |
+| [W3-09](member-02/W3-09_CloudWatch_NetworkIn-sanitized.png) | 24/12 · 16:53 | NetworkIn · Sum, 300 giây. |
+| [W3-10](member-02/W3-10_CloudWatch_NetworkOut-sanitized.png) | 24/12 · 16:55 | NetworkOut · Sum, 300 giây. |
+| [W3-11](member-02/W3-11_CloudWatch_StatusCheckFailed-sanitized.png) | 24/12 · 16:57 | StatusCheckFailed · Maximum, 300 giây. |
+| [W3-12](member-02/W3-12_CloudWatch_Alarm_Config-sanitized.png) | 24/12 · 17:03 | Cấu hình ngưỡng CPU trung bình > 80%, chu kỳ 5 phút. |
+| [W3-13](member-02/W3-13_CloudWatch_Alarm_OK-sanitized.png) | 24/12 · 17:08 | `ec2-west-cpu-high` ở trạng thái OK, 2/2 điểm trong 10 phút, cập nhật 10:07:27 UTC. Không gắn action. |
+| [W3-14](member-02/W3-14_CloudWatch_Dashboard-sanitized.png) | 24/12 · 17:23 | `ec2-west-monitoring-dashboard` gồm 4 biểu đồ và một widget alarm. Đối chiếu bản lưu qua ghi nhận API trong tài liệu giám sát. |
+| [W3-15](member-02/W3-15_SG_West_Inbound-sanitized.png) | 25/12 · 08:50 | `ec2-west-sg` có 5 inbound rule. HTTP và ICMP từ East, SSH từ prefix list, SSH và HTTP từ nguồn /32 đã che. |
+| [W3-18](member-02/W3-18_Route53_A_Records-sanitized.png) | 25/12 · 08:45 | Hai bản ghi A của `app.internal` trỏ đến `10.0.1.10` và `10.1.1.194`, TTL 60 giây. |
+| [W3-19](member-02/W3-19_Route53_VPC_Associations-sanitized.png) | 25/12 · 08:46 | Private Hosted Zone liên kết VPC tại `us-east-1` và `us-west-2`. |
+
+Đối chiếu Word TV2: W3-15 lấy từ B16, W3-18 từ B6, W3-19 từ B7. W3-16 (outbound), W3-17 (danh sách zone), W3-20 (terminal unit test) và W3-21 (monitoring) là mã đề xuất trong hướng dẫn cũ. W3-19 đã cho thấy zone và cả hai liên kết VPC. Xem [checklist](../../docs/Week_03_Monitoring.md#checklist).

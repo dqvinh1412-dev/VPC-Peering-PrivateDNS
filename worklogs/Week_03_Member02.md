@@ -1,15 +1,13 @@
 # WEEK 03 WORKLOG – MEMBER 02
 
-**Project:** VPC Peering and Route 53 Private DNS  
-**Role:** Member 02 – EC2 West / Monitoring  
-**Student name:** Phạm Vĩ  
-**Student ID:** 24110387  
-**Work date recorded in the available screenshots:** 24/12/2026  
+**Project:** VPC Peering and Route 53 Private DNS
+**Role:** Member 02 – EC2 West / Monitoring
+**Ngày Worklog TV2** · 24/12/2026 (ICT). Ảnh bổ sung từ Word mang ngày 25/12/2026.
 **Repository:** https://github.com/dqvinh1412-dev/VPC-Peering-PrivateDNS
 
-> Giờ thực tế lấy từ đồng hồ trên ảnh minh chứng (ICT) và log terminal/thời điểm chạy lệnh. Thời gian chờ Lab không tính vào số giờ. Ảnh gốc giữ cục bộ; repo chỉ chứa bản đã che định danh.
+> Giờ ICT theo khai báo của TV2. Giữ nguyên các phiên và tổng giờ để TV2 xác nhận.
 
-## 1. Worklog
+## 1. Nhật ký làm việc
 
 | Date | Start | End | Actual time | Task | Evidence / notes |
 |---|---|---|---:|---|---|
@@ -26,36 +24,45 @@
 
 **Actual total hours:** 1 giờ 34 phút (94 phút)
 
-## 2. Technical outputs
+**Chờ TV2 xác nhận.** Tổng các dòng là 94 phút. Hai phiên 16:35–16:40 và 16:38–16:41 trùng 2 phút. Nếu chỉ tính mỗi phút một lần thì có 92 phút trong các khoảng đã khai. Ảnh W3-06b lúc 16:44 nằm sau phiên DNS. Các commit sau 20:55 và ảnh bổ sung ngày 25/12 cần đối chiếu với giờ làm thực tế. Thời điểm chụp và push không tự quyết định số giờ.
+
+## 2. Sản phẩm kỹ thuật
 
 - `scripts/week-03/monitoring.py` – script chỉ đọc EC2, CloudWatch metrics, alarm và dashboard; che định danh trong thông báo lỗi.
-- `scripts/week-03/test_monitoring.py` – 9 unit test offline (mock), tổng 32 test khi chạy chung `test_network_audit.py`.
+- `scripts/week-03/test_monitoring.py` – 8 unit test offline (mock), tổng 32 test khi chạy chung `test_network_audit.py`.
 - `docs/Week_03_Monitoring.md` – hướng dẫn cài đặt, chạy, kết quả unit test và live AWS (`20:38 ICT`).
-- `evidence/week-3/member-02/` – 14 ảnh `*-sanitized.png` + `Evidence_Index.md`.
-- Ảnh gốc có Account ID (dùng cho báo cáo nộp riêng): `C:\temp\w3_member02_originals\`.
+- `evidence/week-3/member-02/` – 14 ảnh trong commit bàn giao. Sau tích hợp có 17 ảnh và [danh mục chung](../evidence/week-3/Evidence_Index.md).
+- Bản gốc lưu riêng ngoài Git. [Danh mục chung](../evidence/week-3/Evidence_Index.md) bổ sung ảnh SG và Route 53 ngày 25/12 từ Word.
 
-## 3. Issues / notes
+## 3. Sự cố và ghi chú
 
 - Lệnh `systemctl` bị dán đôi gây `systemctl: unrecognized option '--no-pagersudo'`; đã chạy lại đúng `sudo systemctl status httpd --no-pager`.
-- EC2 Instance status check từng hiện `Initializing` sau khi khởi động; sau đó đạt `2/2 Passed`.
-- Alarm `ec2-west-cpu-high` ở trạng thái **OK** lúc 17:07. Khi chạy live monitoring lúc 20:38, `ec2-west` đang `stopped` nên alarm chuyển `INSUFFICIENT_DATA` (`2 datapoints were unknown`). Không có thử nghiệm kích hoạt ngưỡng alarm.
-- Không có ảnh cho Route 53 Hosted Zone, bản ghi A, Security Group West, rà soát bảo mật West; DNS được xác nhận bằng `getent hosts` từ EC2 West. Không thực hiện thử nghiệm xóa/khôi phục route (để Week 4).
+- EC2 Instance status check từng hiện `Initializing` sau khi khởi động; TV2 ghi nhận `2/2 Passed` sau khi khởi động. W3-01 chụp tab Networking, cần ảnh status checks riêng để xác nhận.
+- Alarm `ec2-west-cpu-high` ở trạng thái **OK** cập nhật lúc 17:07:27 UTC+7. Khi chạy live monitoring lúc 20:38, `ec2-west` đang `stopped` và TV2 ghi nhận alarm ở trạng thái `INSUFFICIENT_DATA` (`2 datapoints were unknown`). Không có thử nghiệm kích hoạt ngưỡng alarm.
+- Đã bổ sung ảnh inbound West, bản ghi A và liên kết VPC từ bộ bàn giao. Còn thiếu ảnh outbound. Thử nghiệm thiếu route dành cho Week 04.
 - Kết quả chạy script/test: 32/32 unit test pass; live AWS thành công với `errors: []` (EC2 stopped, 4 metric `Complete`, dashboard 5 widget đủ 4 metric + alarm widget). Xem chi tiết `docs/Week_03_Monitoring.md` mục 5.
-- Credentials tạm của Learner Lab chỉ lưu tại `C:\Users\Asus\.aws\credentials` (ngoài repo), không commit.
+- Chỉ dùng phiên đăng nhập Lab tạm thời. Tệp xác thực được lưu ngoài Git.
 
 ## 4. Khai báo sử dụng AI
 
 Có sử dụng trợ lý AI (Cursor / Grok) để: tích hợp bundle vào repo, mở rộng `monitoring.py` và `test_monitoring.py`, đối chiếu kết quả API với AWS Console, phân loại/che định danh ảnh minh chứng và tổng hợp tài liệu/worklog. Mọi kết quả kiểm thử, thông số AWS và ảnh minh chứng đều được đối chiếu với dữ liệu thực tế trên Lab; AI không tự bịa giờ làm việc hay kết quả kiểm thử.
 
-## 5. GitHub contribution
+## 5. Đóng góp trên GitHub
 
-**Commit kỹ thuật chính:** https://github.com/dqvinh1412-dev/VPC-Peering-PrivateDNS/commit/c0910eb88c9a7f0d1830eab344e5eb25c1c0c77e  
-**Hash:** `c0910eb88c9a7f0d1830eab344e5eb25c1c0c77e`  
-**Các commit liên quan:** `406c131`, `eb3ef4a`, `df423fd`  
+**Commit kỹ thuật chính:** https://github.com/dqvinh1412-dev/VPC-Peering-PrivateDNS/commit/c0910eb88c9a7f0d1830eab344e5eb25c1c0c77e
+**Hash:** `c0910eb88c9a7f0d1830eab344e5eb25c1c0c77e`
 **Branch:** `main`
 
-## 6. Evidence handling
+### Đối chiếu bảy commit TV2
 
-- Ảnh gốc giữ tại `C:\temp\w3_member02_originals\` (có Account ID, dùng cho báo cáo nộp riêng).
-- Chỉ các bản `*-sanitized.png` và `Evidence_Index.md` được đưa lên `evidence/week-3/member-02/`.
-- Đã che: Account ID `1656-3610-5040`, email học sinh, ARN chứa Account ID, Public IPv4 `54.218.10.49`; không commit `.pem`, access key, secret key hay session token.
+| Commit | Nội dung đã bàn giao trên main |
+| --- | --- |
+| [c0910eb](https://github.com/dqvinh1412-dev/VPC-Peering-PrivateDNS/commit/c0910eb88c9a7f0d1830eab344e5eb25c1c0c77e) | Monitoring EC2 West, test mock, phụ thuộc và tài liệu bàn giao ban đầu. |
+| [406c131](https://github.com/dqvinh1412-dev/VPC-Peering-PrivateDNS/commit/406c13199ffb9f5c5641de11946ec53c34fb9731) | Điều chỉnh số test trong tài liệu. Đã đối chiếu lại qua discovery khi tích hợp. |
+| [eb3ef4a](https://github.com/dqvinh1412-dev/VPC-Peering-PrivateDNS/commit/eb3ef4a895d176ab13a57651bc517eb940b7ab9a) | Đọc widget alarm, bổ sung test và ghi kết quả chạy Lab lúc 20:38 ICT. |
+| [df423fd](https://github.com/dqvinh1412-dev/VPC-Peering-PrivateDNS/commit/df423fd04d917858bcc63b92452d0df2083fab27) | 14 bản ảnh công khai, danh mục TV2 và quy tắc bỏ qua tệp. |
+| [ba41beb](https://github.com/dqvinh1412-dev/VPC-Peering-PrivateDNS/commit/ba41beb32f44fdffeae725799f11563bf78dbb24) | Worklog và khai báo AI của TV2. |
+| [14a390b](https://github.com/dqvinh1412-dev/VPC-Peering-PrivateDNS/commit/14a390b4df545b65c2b1c9969c75df958cee5176) | Tóm tắt tiến độ và danh sách cần bổ sung ở thời điểm bàn giao. |
+| [bb25956](https://github.com/dqvinh1412-dev/VPC-Peering-PrivateDNS/commit/bb2595608533bb881c790bd870a0ae17699c56a5) | Hướng dẫn chụp ảnh bổ sung, mã ảnh và các bước đối chiếu. |
+
+Nhóm dùng mã nguồn trên main làm chuẩn. Bản RAR có script và test cũ, worklog mẫu, README riêng và hướng dẫn trước lần chạy API. Bản Word tổng hợp ghi tiến độ 9/10. Bản chi tiết bổ sung ping DNS tại B5, cấu hình West và DNS tại B16, B6, B7. B19 chỉ hiển thị kết quả 24 test East. Checklist hiện tại nằm trong [tài liệu giám sát](../docs/Week_03_Monitoring.md#checklist).

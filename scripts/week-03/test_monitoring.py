@@ -151,8 +151,18 @@ class MonitoringHelpersTests(unittest.TestCase):
         self.assertTrue(all("123456789012" not in str(e) for e in report["errors"]))
 
     def test_sanitize_error_redacts_identifiers(self):
+        from botocore.exceptions import ClientError
+
         err = Exception("User user@example.com failed with 123456789012 on arn:aws:iam::123456789012:role/LabRole")
         result = sanitize_error(err)
+        self.assertNotIn("LabRole", result["message"])
+        self.assertNotIn("local-detail", sanitize_error(OSError("local-detail"))["message"])
+
+        sdk_error = ClientError(
+            {"Error": {"Code": "AccessDenied", "Message": "private-detail"}},
+            "GetMetricData",
+        )
+        self.assertNotIn("private-detail", str(sanitize_error(sdk_error)))
         self.assertNotIn("user@example.com", result["message"])
         self.assertNotIn("123456789012", result["message"])
         self.assertNotIn("arn:aws", result["message"])

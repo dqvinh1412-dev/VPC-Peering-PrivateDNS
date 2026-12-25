@@ -1,104 +1,78 @@
-# Week 03 – EC2 West Monitoring
+# Week 03 · Giám sát EC2 West
 
-**Project:** VPC Peering and Route 53 Private DNS  
-**Region:** `us-west-2` (Oregon)  
-**EC2:** `ec2-west` / `i-0fd741ecc4f0bf8e4`  
-**Private IPv4 expected from the project record:** `10.1.1.194`  
-**CloudWatch Alarm:** `ec2-west-cpu-high`  
-**Dashboard:** `ec2-west-monitoring-dashboard`
+TV2 theo dõi `ec2-west` (`10.1.1.194`, `us-west-2`) trong Learner Lab. [Sơ đồ V3](../architecture/Architecture_V3.svg) · [Worklog TV2](../worklogs/Week_03_Member02.md) · [Danh mục ảnh](../evidence/week-3/Evidence_Index.md)
 
-## 1. Completed console configuration
+## 1. Metrics và Dashboard
 
-The Week 03 console work recorded by the operator includes:
+Ngày 24/12/2026, EC2 West chạy Apache trên TCP 80. HTTP cục bộ trả 200. DNS, ICMP và HTTP hai chiều đạt [10/10](Week_03_Test_Results.md). Các ảnh [W3-08](../evidence/week-3/member-02/W3-08_CloudWatch_CPUUtilization-sanitized.png) đến [W3-11](../evidence/week-3/member-02/W3-11_CloudWatch_StatusCheckFailed-sanitized.png) ghi lại bốn biểu đồ `AWS/EC2`, mỗi chu kỳ 300 giây.
 
-- EC2 West returned to `Running`; both status checks were confirmed passed.
-- Apache `httpd` was confirmed `active (running)`.
-- `curl -i http://127.0.0.1` returned HTTP 200 OK.
-- Private DNS names `a.app.internal` and `b.app.internal` were resolved from West.
-- Cross-VPC ping and HTTP tests were performed between West and East.
-- CloudWatch metrics were added to the West dashboard: `CPUUtilization`, `NetworkIn`, `NetworkOut`, and `StatusCheckFailed`.
-- CPU alarm `ec2-west-cpu-high` was created with Average, 5-minute period, threshold above 80%, and 2 of 2 datapoints; state was observed as `OK` at the time of the screenshot.
+| Metric | Thống kê | Đơn vị | Ảnh |
+| --- | --- | --- | --- |
+| CPUUtilization | Average | % | [W3-08](../evidence/week-3/member-02/W3-08_CloudWatch_CPUUtilization-sanitized.png) |
+| NetworkIn | Sum | byte | [W3-09](../evidence/week-3/member-02/W3-09_CloudWatch_NetworkIn-sanitized.png) |
+| NetworkOut | Sum | byte | [W3-10](../evidence/week-3/member-02/W3-10_CloudWatch_NetworkOut-sanitized.png) |
+| StatusCheckFailed | Maximum | 0 hoặc 1 | [W3-11](../evidence/week-3/member-02/W3-11_CloudWatch_StatusCheckFailed-sanitized.png) |
 
-Attach only sanitized evidence images under `evidence/week-3/member-02/`. Keep original screenshots locally. Do not commit AWS account identifiers, student email, public IPs unless required by the course, access keys, session tokens, or PEM files.
+Dashboard `ec2-west-monitoring-dashboard` hiển thị bốn biểu đồ và một widget alarm. [W3-14](../evidence/week-3/member-02/W3-14_CloudWatch_Dashboard-sanitized.png) ghi lại giao diện chỉnh sửa. Mục 5 ghi lại lần TV2 đọc cấu hình đã lưu qua API.
 
-## 2. Monitoring script
+## 2. CPU alarm theo thời điểm
 
-`scripts/week-03/monitoring.py` is a read-only helper. It queries:
+Alarm `ec2-west-cpu-high` so sánh CPU trung bình **> 80%** trong **2/2 chu kỳ 300 giây** liên tiếp. Bản Word TV2 ghi `Treat missing data as missing`. Màn hình chi tiết ghi `No actions`. [W3-12](../evidence/week-3/member-02/W3-12_CloudWatch_Alarm_Config-sanitized.png) · [W3-13](../evidence/week-3/member-02/W3-13_CloudWatch_Alarm_OK-sanitized.png)
 
-| Metric | Statistic | Period |
-|---|---|---:|
-| `CPUUtilization` | Average | 300 seconds |
-| `NetworkIn` | Sum | 300 seconds |
-| `NetworkOut` | Sum | 300 seconds |
-| `StatusCheckFailed` | Maximum | 300 seconds |
+| Giờ ICT ngày 24/12 | EC2 West | Trạng thái | Căn cứ |
+| --- | --- | --- | --- |
+| Khoảng 17:08 | `running` theo phiên Lab | `OK`, cập nhật 17:07:27 ICT | [W3-13](../evidence/week-3/member-02/W3-13_CloudWatch_Alarm_OK-sanitized.png), dashboard [W3-14](../evidence/week-3/member-02/W3-14_CloudWatch_Dashboard-sanitized.png) |
+| 20:38:12 | `stopped` | `INSUFFICIENT_DATA`, thiếu hai điểm gần nhất | TV2 ghi trong tài liệu và Worklog. Chưa có đầu ra gốc đã loại định danh để đối chiếu độc lập. |
 
-It also reads EC2 instance state/private IP, the `ec2-west-cpu-high` alarm summary, and the `ec2-west-monitoring-dashboard` widget contents (via `cloudwatch:GetDashboard`). It verifies which of the four expected EC2 metrics and referenced alarms are present in the dashboard body. Permission or missing-resource errors on the dashboard are isolated and reported safely with identifiers redacted, without aborting the EC2/metric/alarm sections. It does not start, stop, reboot, resize, or modify AWS resources.
+Hai quan sát cách nhau hơn ba giờ. Khi thiếu dữ liệu, nhóm không quy CPU về 0. Chưa có thử tải vượt ngưỡng, chuyển sang `ALARM` hay gửi thông báo.
 
-## 3. Requirements and execution
+## 3. Tái hiện kiểm tra chỉ đọc
 
-Python 3.10+ is recommended. Install dependencies:
+Trên CloudShell West đã có quyền Lab, chạy từ thư mục gốc. [monitoring.py](../scripts/week-03/monitoring.py) dùng boto3 theo phiên hiện có. Quyền đọc gồm `ec2:DescribeInstances`, `cloudwatch:GetMetricData`, `cloudwatch:DescribeAlarms` và `cloudwatch:GetDashboard`.
 
-```powershell
-python -m pip install boto3
+```bash
+python3 -m pip install -r requirements.txt
+python3 -B scripts/week-03/monitoring.py --region us-west-2 --instance-id "$WEST_INSTANCE" --alarm-name ec2-west-cpu-high --dashboard-name ec2-west-monitoring-dashboard --lookback-minutes 30
 ```
 
-The script uses boto3's standard credential provider chain. Supply valid temporary Learner Lab credentials through an approved local AWS CLI profile or run it in an environment already authorized for the account. Do not hard-code or commit credentials. The execution identity must have read permissions for `ec2:DescribeInstances`, `cloudwatch:GetMetricData`, `cloudwatch:DescribeAlarms`, and `cloudwatch:GetDashboard`.
+Đặt `WEST_INSTANCE` bằng ID EC2 West trước khi chạy. Có thể dùng `--skip-dashboard` để bỏ qua dashboard hoặc `--output monitoring-report.json` để giữ báo cáo cục bộ. Script không in nguyên văn lỗi SDK. JSON vẫn chứa định danh máy, địa chỉ nội bộ và tên tài nguyên. Kiểm tra `errors`, trạng thái từng metric và thời gian mẫu ngay cả khi mã thoát là 0. Lỗi từng phần có thể xuất hiện trong báo cáo đã đọc được trạng thái EC2.
 
-Run from the repository root:
+## 4. Unit test
 
-```powershell
-python scripts/week-03/monitoring.py --region us-west-2 --instance-id i-0fd741ecc4f0bf8e4 --alarm-name ec2-west-cpu-high --dashboard-name ec2-west-monitoring-dashboard --lookback-minutes 30 --output monitoring-report.json
-```
+[Test Monitoring](../scripts/week-03/test_monitoring.py) có **8/8** test đạt. Cùng với 24 test East, Week 03 đạt **32/32**. Xem [lệnh chạy cục bộ](Week_03_Test_Results.md). Test mô phỏng dữ liệu, ngoại lệ quyền truy cập và cấu trúc dashboard.
 
-Use `--skip-dashboard` if the execution identity lacks `cloudwatch:GetDashboard`; other sections still run.
+## 5. Bản ghi phiên Lab của TV2
 
-The JSON report is a local runtime artifact. Review it before deciding whether it should be retained; do not commit reports that expose account or network details unless sanitized and approved.
+TV2 ghi lệnh sau trong commit `eb3ef4a`. Phần dưới giữ số liệu đã bàn giao để đối chiếu. Lần tích hợp này chỉ chạy mock.
 
-## 4. Unit tests
-
-The tests use Python `unittest` and mocks; they do not call AWS:
-
-```powershell
-python -m unittest discover -s scripts/week-03 -p "test_*.py" -v
-```
-
-Expected result: all 9 monitoring tests pass (32 tests total when discovered together with `test_network_audit.py`). A passing unit test validates local query-building/report-processing logic; it does not prove that live AWS permissions or live CloudWatch data are available.
-
-## 5. Live AWS execution result (2026-12-24)
-
-Executed read-only with temporary Learner Lab credentials configured locally outside the repository. Command:
-
-```powershell
+```bash
 python scripts/week-03/monitoring.py --region us-west-2 --instance-id i-0fd741ecc4f0bf8e4 --alarm-name ec2-west-cpu-high --dashboard-name ec2-west-monitoring-dashboard --lookback-minutes 30
 ```
 
-Observed result at `2026-12-24T13:38:12+00:00` (20:38 ICT):
+Thời điểm ghi nhận: `2026-12-24T13:38:12+00:00` (20:38 ICT):
 
-- `ec2-west` (`i-0fd741ecc4f0bf8e4`, `t3.micro`, `10.1.1.194`) was **stopped** at the time of this check. Private IP matches the project record.
-- Four EC2 metrics returned `Complete` for their latest datapoints in the 30-minute window: `CPUUtilization` Average `0.50%`, `NetworkIn` Sum `1821 B`, `NetworkOut` Sum `2279 B`, `StatusCheckFailed` Maximum `0`. Datapoints around `13:08–13:13 UTC` reflect the instance before/at stop, not a running-instance observation.
-- Alarm `ec2-west-cpu-high` existed with `GreaterThanThreshold 80`, period `300 s`, 2 of 2 datapoints, and state `INSUFFICIENT_DATA` (`Insufficient Data: 2 datapoints were unknown.`). Earlier in the console session it was observed as `OK`; the current state reflects missing recent datapoints while the instance is stopped.
-- Dashboard `ec2-west-monitoring-dashboard` was found with 5 widgets: all four expected EC2 metrics and one alarm widget referencing `ec2-west-cpu-high`. No expected metric was missing.
-- `errors`: empty. No permission errors occurred.
+Theo bản ghi của TV2, `ec2-west` (`t3.micro`, `10.1.1.194`) đã dừng. Truy vấn 30 phút trả `Complete` cho cả bốn metric và `errors: []`. Các giá trị cuối ghi lại trong tài liệu bàn giao:
 
-This live run confirms the script's read access (`ec2:DescribeInstances`, `cloudwatch:GetMetricData`, `cloudwatch:DescribeAlarms`, `cloudwatch:GetDashboard`) and the persisted monitoring configuration. It does not re-verify Apache, DNS, ping, or HTTP on a running instance; those were recorded separately during the active Lab session.
+| Metric | Giá trị cuối |
+| --- | ---: |
+| `CPUUtilization` | 0.50% |
+| `NetworkIn` | 1821 B |
+| `NetworkOut` | 2279 B |
+| `StatusCheckFailed` | 0 |
 
-## 6. Evidence checklist
+Các mẫu metric gần nhất trong cửa sổ 30 phút được ghi nhận quanh 20:08–20:13 ICT. CloudWatch báo `Insufficient Data: 2 datapoints were unknown.` TV2 đọc lại dashboard thấy đủ 5 widget với 4 metric và đúng tên alarm. Ảnh [W3-14](../evidence/week-3/member-02/W3-14_CloudWatch_Dashboard-sanitized.png) cho thấy bố cục. Việc truy xuất lại dashboard đã lưu dựa vào bản ghi TV2.
 
-- [ ] EC2 West details and 2/2 status checks.
-- [ ] Apache `active (running)`.
-- [ ] Local HTTP response 200 OK.
-- [ ] DNS resolutions from West.
-- [ ] West-to-East ping and HTTP tests.
-- [ ] CloudWatch metric charts for the four EC2 metrics.
-- [ ] `ec2-west-cpu-high` alarm state.
-- [ ] Saved dashboard containing all four metrics and the alarm widget.
-- [ ] Sanitized evidence uploaded to `evidence/week-3/member-02/`.
-- [x] Unit test output (32/32 passed locally).
-- [x] Monitoring script live execution output (recorded in Section 5; raw JSON kept locally).
+Các giá trị này có thể thuộc thời điểm trước khi máy dừng. `Complete` là trạng thái truy vấn. Số liệu gần nhất trong từng chuỗi có thể ở các thời điểm khác nhau. `StatusCheckFailed` bằng 0 ở một mẫu chưa chứng minh hai kiểm tra trạng thái trên màn hình EC2 đều đạt tại thời điểm chụp.
 
-## 7. Limitations
+## Checklist
 
-- Basic EC2 monitoring commonly publishes metrics at 5-minute intervals; an empty or delayed chart is not automatically an instance failure.
-- Missing metric data is reported as missing, not converted to zero.
-- `StatusCheckFailed = 0` means no failed status check was reported for that metric datapoint; it should be interpreted with the EC2 console status checks.
-- The script requires valid AWS permissions and current temporary credentials. It intentionally does not attempt to create IAM permissions.
+- [x] EC2 West, Apache và HTTP localhost. [W3-01](../evidence/week-3/member-02/W3-01_EC2_West_Details-sanitized.png) · [W3-03](../evidence/week-3/member-02/W3-03_Apache_Active-sanitized.png) · [W3-04](../evidence/week-3/member-02/W3-04_HTTP_Localhost_200-sanitized.png)
+- [x] Phân giải DNS và kết nối chéo hai chiều, kể cả ping bằng tên từ West. [W3-05](../evidence/week-3/member-02/W3-05_DNS_Resolution_West-sanitized.png) · [W3-06](../evidence/week-3/member-02/W3-06_Ping_West_to_East_PrivateIP-sanitized.png) · [W3-06b](../evidence/week-3/member-02/W3-06b_Ping_and_HTTP_West_to_East_DNS-sanitized.png) · [W3-07](../evidence/week-3/member-02/W3-07_HTTP_West_to_East-sanitized.png)
+- [x] Bốn biểu đồ, cấu hình ngưỡng, trạng thái OK và dashboard. [W3-08](../evidence/week-3/member-02/W3-08_CloudWatch_CPUUtilization-sanitized.png) đến [W3-14](../evidence/week-3/member-02/W3-14_CloudWatch_Dashboard-sanitized.png)
+- [x] Inbound West và cấu hình Private DNS. [W3-15](../evidence/week-3/member-02/W3-15_SG_West_Inbound-sanitized.png) · [W3-18](../evidence/week-3/member-02/W3-18_Route53_A_Records-sanitized.png) · [W3-19](../evidence/week-3/member-02/W3-19_Route53_VPC_Associations-sanitized.png)
+- [x] Rà soát ảnh công khai, chạy lại test mock và đối chiếu 7 commit TV2.
+- [ ] TV2 cung cấp ảnh status checks 2/2 và chi tiết outbound West nếu dùng các kết luận này trong báo cáo.
+- [ ] Đối chiếu JSON hoặc ảnh terminal đã che định danh lúc 20:38 và đầu ra 8 test monitoring của TV2.
+- [ ] TV2 xác nhận giờ trùng, phiên sau 20:55 và ảnh ngày 25/12 trong [Worklog](../worklogs/Week_03_Member02.md).
+
+Thử thiếu route và khôi phục thuộc Week 04. Nhóm chưa thay đổi route trong đợt rà soát.

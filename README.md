@@ -7,10 +7,43 @@
 | Project | `VPC-Peering-PrivateDNS` |
 | Nhóm | 2 thành viên |
 | Thành viên 1 | `dqvinh1412-dev` · Networking & Infrastructure |
-| Thành viên 2 | `PViii_206` · Compute, DNS & Monitoring |
-| Giai đoạn | Week 02 · Thực hành ngày 17/12/2026 |
+| Thành viên 2 | `PViii-206` · Compute, DNS & Monitoring |
+| Giai đoạn | Week 03 · Rà soát mạng và giám sát EC2 ngày 24/12/2026 |
 | Hạn nộp báo cáo tuần 1 | 11/12/2026 |
 | Hạn nộp lại theo R3 | 12/12/2026 |
+
+## Week 03
+
+Hai EC2 đạt **10/10** phép thử kết nối ngày 24/12/2026. Từ mỗi phía, nhóm kiểm tra DNS nội bộ, ping và HTTP qua cả IP riêng lẫn tên miền. Các lượt ping nhận 4/4 gói, HTTP trả 200 và nội dung đúng máy đích.
+
+| Thành viên | Đóng góp và kết quả | Thời lượng khai báo |
+| --- | --- | --- |
+| [TV1 · East](worklogs/Week_03_Member01.md) | [Network Audit](scripts/week-03/network_audit.py), [rà soát bảo mật](docs/Week_03_Security_Review.md) và kiểm tra East → West. **26 PASS, 3 WARN, 0 FAIL, 0 ERROR**, exit 0. SG outbound và NACL hai chiều còn rộng. | 4 giờ |
+| [TV2 · West](worklogs/Week_03_Member02.md) | [Monitoring](scripts/week-03/monitoring.py), kiểm tra West → East, [CloudWatch](docs/Week_03_Monitoring.md) với 4 metric, CPU alarm và dashboard 5 widget. Console ghi `OK`. TV2 ghi nhận `INSUFFICIENT_DATA` sau khi máy dừng. | 94 phút khai báo, chờ xác nhận 2 phút trùng |
+
+Nhóm giữ nguyên cấu hình bảo mật khi rà soát. Chưa thử kích hoạt alarm. Bài thử thiếu route và khôi phục dành cho Week 04.
+
+- [Kiến trúc V3](architecture/Architecture_V3.svg) · [Draw.io](architecture/Architecture_V3.drawio) · [Danh mục 36 ảnh](evidence/week-3/Evidence_Index.md)
+- [Bảng kết quả và lệnh kiểm thử](docs/Week_03_Test_Results.md) · [Test TV1](scripts/week-03/test_network_audit.py) **24/24** · [Test TV2](scripts/week-03/test_monitoring.py) **8/8** · Hồi quy Week 02 **10/10**.
+
+### Chạy từ thư mục gốc
+
+Dùng Python 3.10+ và [boto3](requirements.txt). Hai lệnh unittest dùng mock, không cần tài khoản Lab.
+
+```bash
+python -m pip install -r requirements.txt
+python -B -m unittest discover -s scripts/week-03 -p "test_*.py"
+python -B -m unittest discover -s scripts/week-02 -p "test_*.py"
+```
+
+Khi có phiên Lab được cấp quyền, chạy [audit trong CloudShell East](docs/Week_03_Security_Review.md) hoặc [monitoring trong CloudShell West](docs/Week_03_Monitoring.md). Hai lệnh này đọc AWS, cần đúng tài khoản và tài nguyên của từng phía.
+
+```bash
+# East, us-east-1
+python3 -B scripts/week-03/network_audit.py
+# West, us-west-2
+python3 -B scripts/week-03/monitoring.py --region us-west-2 --lookback-minutes 30
+```
 
 ## Week 02
 
@@ -65,6 +98,6 @@ Thiết kế Week 01 được lưu trong [tài liệu thiết kế mạng](docs/
 
 Bản sao minh chứng Week 01 nằm trong `evidence/week-1/`. Báo cáo chính thức dùng để nộp riêng trên hệ thống.
 
-Kho gốc Week 01 nằm ở `evidence/week-01/` và được Git bỏ qua. Week 02 lưu danh mục và 18 ảnh minh chứng đã che thông tin định danh trong `evidence/week-2/`. Ảnh gốc và ZIP minh chứng được lưu tại `Report_week2/` ngoài repository. Các thư mục `week-02/`, `week-03/` và `week-04/` là chỗ giữ trống từ khi khởi tạo.
+Kho gốc Week 01 nằm ở `evidence/week-01/` và được Git bỏ qua. Week 02 lưu danh mục và 18 ảnh minh chứng đã che thông tin định danh trong `evidence/week-2/`. Ảnh gốc và ZIP minh chứng được lưu tại `Report_week2/` ngoài repository. Thư mục minh chứng Week 03 là [week-3/](evidence/week-3/Evidence_Index.md). Các thư mục `week-02/`, `week-03/` và `week-04/` là chỗ giữ trống từ khi khởi tạo.
 
 Giữ AWS credentials, private keys và tài liệu AWS Academy có nhãn *Confidential – Do Not Distribute* ngoài repository.

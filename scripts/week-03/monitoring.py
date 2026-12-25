@@ -10,7 +10,6 @@ from __future__ import annotations
 import argparse
 import json
 import os
-import re
 import sys
 from datetime import datetime, timedelta, timezone
 from typing import Any
@@ -40,18 +39,17 @@ EXPECTED_METRIC_NAMES = frozenset(spec["name"] for spec in METRIC_SPECS)
 
 
 def sanitize_error(exc: Exception) -> dict[str, str]:
-    """Return a sanitized error summary without ARNs, account IDs, or emails."""
-    code = "ClientError"
-    message = str(exc)
+    """Keep known error codes without exposing exception text or local paths."""
     response = getattr(exc, "response", None)
-    if isinstance(response, dict):
-        error = response.get("Error") or {}
-        code = str(error.get("Code") or code)
-        message = str(error.get("Message") or message)
-    message = re.sub(r"arn:aws[a-z\-]*:[\w\-/]+", "[ARN]", message)
-    message = re.sub(r"\b\d{12}\b", "[ACCOUNT-ID]", message)
-    message = re.sub(r"[\w.+-]+@[\w-]+\.[\w.-]+", "[EMAIL]", message)
-    return {"code": code, "message": message}
+    error = response.get("Error") if isinstance(response, dict) else None
+    code = error.get("Code") if isinstance(error, dict) else None
+    if code not in (
+        "AccessDenied", "AccessDeniedException", "UnauthorizedOperation",
+        "ExpiredToken", "InvalidClientTokenId", "ResourceNotFound",
+        "ResourceNotFoundException", "Throttling", "ThrottlingException",
+    ):
+        code = "ClientError"
+    return {"code": code, "message": f"{code}: check session, region, resource and read permissions."}
 
 
 def build_metric_queries(instance_id: str, period_seconds: int = PERIOD_SECONDS) -> list[dict[str, Any]]:
