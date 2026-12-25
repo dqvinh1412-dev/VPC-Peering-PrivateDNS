@@ -21,7 +21,7 @@ Hai EC2 đạt **10/10** phép thử kết nối ngày 24/12/2026. Từ mỗi ph
 | Thành viên | Đóng góp và kết quả | Thời lượng khai báo |
 | --- | --- | --- |
 | [TV1 · East](worklogs/Week_03_Member01.md) | [Network Audit](scripts/week-03/network_audit.py), [rà soát bảo mật](docs/Week_03_Security_Review.md) và kiểm tra East → West. **26 PASS, 3 WARN, 0 FAIL, 0 ERROR**, exit 0. SG outbound và NACL hai chiều còn rộng. | 6 giờ |
-| [TV2 · West](worklogs/Week_03_Member02.md) | [Monitoring](scripts/week-03/monitoring.py), kiểm tra West → East, [CloudWatch](docs/Week_03_Monitoring.md) với 4 metric, CPU alarm và dashboard 5 widget. Console ghi `OK`. TV2 ghi nhận `INSUFFICIENT_DATA` sau khi máy dừng. | 94 phút khai báo, chờ xác nhận 2 phút trùng |
+| [TV2 · West](worklogs/Week_03_Member02.md) | [Monitoring](scripts/week-03/monitoring.py), kiểm tra West → East, [CloudWatch](docs/Week_03_Monitoring.md) với 4 metric, CPU alarm và dashboard 5 widget. Console ghi `OK`. TV2 ghi nhận `INSUFFICIENT_DATA` sau khi máy dừng. | 94 phút theo khai báo |
 
 Nhóm giữ nguyên cấu hình bảo mật khi rà soát. Chưa thử kích hoạt alarm. Bài thử thiếu route và khôi phục dành cho Week 04.
 
